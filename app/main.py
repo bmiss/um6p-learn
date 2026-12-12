@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-st.set_page_config(page_title="UM6P Learn 2030", page_icon="📊",
+st.set_page_config(page_title="UM6P Learn", page_icon="📊",
                    layout="wide")
 
 VIEWS = ROOT / "app" / "views"
