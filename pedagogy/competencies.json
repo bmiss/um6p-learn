@@ -1,0 +1,69 @@
+{
+  "_note": "Illustrative graph and thresholds aligned with the Semester 1 Business Statistics syllabus. Not a validated measure of mastery; requires professor review.",
+  "descriptive_statistics": {
+    "title": "Descriptive statistics",
+    "prerequisites": [],
+    "threshold": 0.8,
+    "sources": ["Semester1_Business_Statistics_Syllabus.pdf", "probability_primer.pdf"]
+  },
+  "probability": {
+    "title": "Probability, conditional probability and Bayes rule",
+    "prerequisites": [],
+    "threshold": 0.8,
+    "sources": ["Lecture_01.pdf", "probability_primer.pdf"]
+  },
+  "random_variables": {
+    "title": "Random variables and distributions (Bernoulli, Binomial, Poisson, Normal)",
+    "prerequisites": ["probability"],
+    "threshold": 0.8,
+    "sources": ["Lecture_01.pdf", "probability_primer.pdf"]
+  },
+  "sampling_distributions": {
+    "title": "Sampling distributions and the Central Limit Theorem",
+    "prerequisites": ["random_variables", "descriptive_statistics"],
+    "threshold": 0.8,
+    "sources": ["Lecture_02.pdf"]
+  },
+  "confidence_intervals": {
+    "title": "Estimation and confidence intervals",
+    "prerequisites": ["sampling_distributions"],
+    "threshold": 0.8,
+    "sources": ["Lecture_02.pdf"]
+  },
+  "hypothesis_testing": {
+    "title": "Hypothesis testing and A/B testing",
+    "prerequisites": ["sampling_distributions"],
+    "threshold": 0.8,
+    "sources": ["Lecture_02.pdf"]
+  },
+  "categorical_data": {
+    "title": "Qualitative variables and categorical data",
+    "prerequisites": ["hypothesis_testing"],
+    "threshold": 0.8,
+    "sources": ["Semester1_Business_Statistics_Syllabus.pdf", "Lecture_04.pdf"]
+  },
+  "simple_regression": {
+    "title": "Simple linear regression",
+    "prerequisites": ["hypothesis_testing", "descriptive_statistics"],
+    "threshold": 0.8,
+    "sources": ["Lecture_03.pdf"]
+  },
+  "multiple_regression": {
+    "title": "Multiple linear regression",
+    "prerequisites": ["simple_regression", "categorical_data"],
+    "threshold": 0.8,
+    "sources": ["Lecture_04.pdf"]
+  },
+  "logistic_regression": {
+    "title": "Generalized linear models and logistic regression",
+    "prerequisites": ["multiple_regression", "probability"],
+    "threshold": 0.8,
+    "sources": ["Lecture_05.pdf"]
+  },
+  "model_selection": {
+    "title": "Model selection and regularization",
+    "prerequisites": ["multiple_regression"],
+    "threshold": 0.8,
+    "sources": ["Lecture_06.pdf"]
+  }
+}

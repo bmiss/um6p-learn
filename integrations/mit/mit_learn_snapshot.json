@@ -1,0 +1,942 @@
+{
+ "date": "2026-12-06",
+ "source": "api.learn.mit.edu",
+ "topics": {
+  "descriptive_statistics": {
+   "courses": [
+    {
+     "title": "Probability and Statistical Data Analysis: Multivariate Statistics and Bayesian Inference",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.3x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part three in a five-part series, this online course introduces multivariate statistics and Bayesian inference."
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Foundations and Exploratory Data Analysis",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.1x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part one in a five-part series, this online course explores the foundations of data analysis."
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Discrete Distributions and Categorical Data",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.2x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part two in a five-part series, this online course teaches discrete modeling skills that form the foundation of classification, prediction, and…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Video 6: Data Analysis - Plots and Summary Tables",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-6-data-analysis-plots-and-summary-tables-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 5: Data Analysis - Summary Statistics and Scatterplots",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-5-data-analysis-summary-statistics-and-scatterplots-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "14.10 Summary",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/summary/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "Video 6: Summary Tables",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-6-summary-tables-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 2: Working with Data in R",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-2-working-with-data-in-r-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    }
+   ]
+  },
+  "probability": {
+   "courses": [
+    {
+     "title": "Introduction to Probability and Statistics",
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+18.05r_10+2022_Summer/about",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course provides an elementary introduction to probability and statistics with applications. Topics include basic combinatorics, random variables, probability distributions, Bayesian inference, hypothesis testing, confidence intervals,…"
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Foundations and Exploratory Data Analysis",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.1x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part one in a five-part series, this online course explores the foundations of data analysis."
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Discrete Distributions and Categorical Data",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.2x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part two in a five-part series, this online course teaches discrete modeling skills that form the foundation of classification, prediction, and…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "02.8 Bayes' Rule",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/bayes-rule/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "10.8 Bayes Rule Variations",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/bayes-rule-variations/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "02.6 The Multiplication Rule",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-multiplication-rule/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "10.9 Mixed Bayes Rule",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/mixed-bayes-rule/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "02.2 Conditional Probabilities",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/conditional-probabilities/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    }
+   ]
+  },
+  "random_variables": {
+   "courses": [
+    {
+     "title": "Probability and Random Variables",
+     "url": "https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course introduces students to probability and random variables. Topics include distribution functions, binomial, geometric, hypergeometric, and Poisson distributions. The other topics covered are uniform, exponential, normal, gamma…"
+    },
+    {
+     "title": "Data Analysis for Social Scientists",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+14.310x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Learn methods for harnessing and analyzing data to answer questions of cultural, social, economic, and policy interest."
+    }
+   ],
+   "videos": [
+    {
+     "title": "05.6 Binomial Random Variables",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/binomial-random-variables/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "08.8 Normal Random Variables",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/normal-random-variables/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "S23.1 Poisson Versus Normal Approximations to the Binomial",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/poisson-versus-normal-approximations-to-the-binomial/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "19.6 Normal Approximation to the Binomial",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/normal-approximation-to-the-binomial/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "05.5 Uniform Random Variables",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/uniform-random-variables/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    }
+   ]
+  },
+  "sampling_distributions": {
+   "courses": [
+    {
+     "title": "Probability and Statistical Data Analysis: Uncertainty Quantification and Data-Driven Decisions",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.4x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part four in a five-part series, this online course teaches you how to quantify uncertainty and make data-driven decisions."
+    },
+    {
+     "title": "Data Analysis for Social Scientists",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+14.310x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Learn methods for harnessing and analyzing data to answer questions of cultural, social, economic, and policy interest."
+    },
+    {
+     "title": "Learning Time Series with Interventions",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+IDS.S24x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "An in-depth introduction to time series analysis, from learning structured models to predictions and reinforcement learning, with hands-on projects - Part of the MITx MicroMasters program in Statistics and Data Science."
+    }
+   ],
+   "videos": [
+    {
+     "title": "19.2 The Central Limit Theorem",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-central-limit-theorem/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "19.3 Discussion of the CLT",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/discussion-of-the-clt/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "19.4 Illustration of the CLT",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/illustration-of-the-clt/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "18.4 The Weak Law of Large Numbers",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-weak-law-of-large-numbers/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "20.6 Confidence Intervals for the Estimation of the Mean",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/confidence-intervals-for-the-estimation-of-the-mean/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    }
+   ]
+  },
+  "confidence_intervals": {
+   "courses": [
+    {
+     "title": "Data Analysis for Social Scientists",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+14.310x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Learn methods for harnessing and analyzing data to answer questions of cultural, social, economic, and policy interest."
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Uncertainty Quantification and Data-Driven Decisions",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.4x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part four in a five-part series, this online course teaches you how to quantify uncertainty and make data-driven decisions."
+    },
+    {
+     "title": "Introduction to Probability and Statistics",
+     "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course provides an elementary introduction to probability and statistics with applications. Topics include basic combinatorics, random variables, probability distributions, Bayesian inference, hypothesis testing, confidence intervals,…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "20.5 Confidence Intervals",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/confidence-intervals/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "20.6 Confidence Intervals for the Estimation of the Mean",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/confidence-intervals-for-the-estimation-of-the-mean/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "20.7 Confidence Intervals for the Mean, When the Variance is Unknown",
+     "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/confidence-intervals-for-the-mean-when-the-variance-is-unknown/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "RES.6-012 Introduction To Probability (Spring 2018)",
+     "description": "Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "Lecture 4: What's Significant in Laboratory Measurement? Error Analysis Lecture",
+     "url": "https://ocw.mit.edu/courses/5-310-laboratory-chemistry-fall-2019/resources/lecture-4-whats-significant-in-laboratory-measurement-error-analysis-lecture/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "5.310 Laboratory Chemistry (Fall 2019)",
+     "description": "Description: In today’s lecture, Dr. Hewett discusses what’s significant in laboratory measurement, how to take measurements in the lab, how to do calculations, and how to do data analysis when there’s a lot of quantitative data, as in the…"
+    },
+    {
+     "title": "Lecture 13. Confidence Intervals, Hypothesis Testing, and Power Calculations",
+     "url": "https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/resources/14310x-lecture-13_mp4/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "14.310X Data Analysis For Social Scientists (Spring 2023)",
+     "description": "In this video, Sara Ellison discusses inference, including the topics of confidence intervals and hypothesis testing."
+    }
+   ]
+  },
+  "hypothesis_testing": {
+   "courses": [
+    {
+     "title": "Probability and Statistical Data Analysis: Hypothesis Testing and Machine Learning Model Validation",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.5x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part five of a five-part series, this online course teaches you how to test hypotheses and choose the right machine learning models for…"
+    },
+    {
+     "title": "Computational Data Science in Physics II",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+8.S50.2x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "This course provides realistic, contemporary examples of how computational methods apply to physics research. Topics include hypothesis testing, semi-parameteric methods, and deep learning. In the Final Project, you will analyze LHC data…"
+    },
+    {
+     "title": "Probability and Statistical Data Analysis: Multivariate Statistics and Bayesian Inference",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.3710.3x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master the probabilistic reasoning and statistical inference that machine learning is built on. Part three in a five-part series, this online course introduces multivariate statistics and Bayesian inference."
+    }
+   ],
+   "videos": [
+    {
+     "title": "Lecture 15: Analyzing Randomized Experiments",
+     "url": "https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/resources/14310x-lecture-15_mp4/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "14.310X Data Analysis For Social Scientists (Spring 2023)",
+     "description": "In this video, Esther Duflo discusses analyzing randomized experiments, as well as, the importance of sample size when designing an experiment."
+    },
+    {
+     "title": "Lecture 9: Parametric Hypothesis Testing (cont.)",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-9-video/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "18.650 Statistics For Applications (Fall 2016)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 8: Parametric Hypothesis Testing (cont.)",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-8-video/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "18.650 Statistics For Applications (Fall 2016)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 22: Random Walks and Thresholds",
+     "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/lecture-22-random-walks-and-thresholds/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "6.262 Discrete Stochastic Processes (Spring 2011)",
+     "description": "Description: This lecture covers topics including the Kingman bound for G/G/1, large deviations for hypothesis tests, sequential detection, and tilted random variables and proof of Wald’s identity. Instructor: Prof. Robert Gallager"
+    },
+    {
+     "title": "Lecture 24: Classical Inference II",
+     "url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-24-classical-inference-ii/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "6.041 Probabilistic Systems Analysis And Applied Probability (Fall 2010)",
+     "description": "Description: In this lecture, the professor discussed classical inference, Linear regression, and binary hypothesis testing. Instructor: John Tsitsiklis"
+    }
+   ]
+  },
+  "categorical_data": {
+   "courses": [
+    {
+     "title": "Data Analysis for Social Scientists",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+14.310x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Learn methods for harnessing and analyzing data to answer questions of cultural, social, economic, and policy interest."
+    },
+    {
+     "title": "Statistics for Applications",
+     "url": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-spring-2015/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course is a broad treatment of statistics, concentrating on specific statistical techniques used in science and industry. Topics include: hypothesis testing and estimation, confidence intervals, chi-square tests, nonparametric…"
+    },
+    {
+     "title": "Supply Chain Analytics",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+CTL.SC0x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Master and apply the core methodologies used in supply chain analysis and modeling, including statistics, regression, optimization and probability ​- part of the MITx Supply Chain Management MicroMasters Credential."
+    }
+   ],
+   "videos": [
+    {
+     "title": "Genetics and Statistics",
+     "url": "https://ocw.mit.edu/courses/res-tll-004-stem-concept-videos-fall-2013/resources/genetics-and-statistics/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": false,
+     "course": "RES.TLL-004 Stem Concept Videos (Fall 2013)",
+     "description": "Summary This video introduces students to Chi square hypothesis testing. The Chi square test for goodness of fit is used to analyze experimental data from a basic coin flipping experiment. Students then use what they learned to better…"
+    },
+    {
+     "title": "Lecture 25: Classical Inference III; Course Overview",
+     "url": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/resources/lecture-25-classical-inference-iii-course-overview/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "6.041 Probabilistic Systems Analysis And Applied Probability (Fall 2010)",
+     "description": "Description: In this lecture, the professor discussed classical inference, simple binary hypothesis testing, and composite hypotheses testing. Instructor: John Tsitsiklis"
+    },
+    {
+     "title": "Lecture 9: Parametric Hypothesis Testing (cont.)",
+     "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-9-video/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "18.650 Statistics For Applications (Fall 2016)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 18: The Multivariate Model",
+     "url": "https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/resources/14310x-lecture-18_mp4/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "14.310X Data Analysis For Social Scientists (Spring 2023)",
+     "description": "In this video, Sara Ellison begins by giving general pointers on writing an empirical social science paper and gives more details about the students’ projects. She continues by talking about multivariate linear models and estimations."
+    },
+    {
+     "title": "Video 2: Building the Dataset",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-2-building-the-dataset-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    }
+   ]
+  },
+  "simple_regression": {
+   "courses": [
+    {
+     "title": "Data Analysis for Social Scientists",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+14.310x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Learn methods for harnessing and analyzing data to answer questions of cultural, social, economic, and policy interest."
+    },
+    {
+     "title": "Understanding the World Through Data",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.UWTDx",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Become a data explorer – learn how to leverage data and basic machine learning algorithms to understand the world."
+    },
+    {
+     "title": "MicroMasters Program in Finance Prerequisites and Resource Site",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+FIN.Px",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Resources to help you prepare for each course in the MicroMasters Program in Finance. Each course module outlines prerequisites and provides in-depth resources to help you build the knowledge needed to succeed, including materials from MIT…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Video 2: One-Variable Linear Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-2-one-variable-linear-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 1: Predicting the Quality of Wine",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-1-predicting-the-quality-of-wine-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 3: Multiple Linear Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-3-multiple-linear-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Linear Regression in R",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-linear-regression-in-r-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 6: Stochastic Processes I (cont.); Regression Analysis",
+     "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/18642-lecture-6-version-3_mp4/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": false,
+     "course": "18.642 Topics In Mathematics With Applications In Finance (Fall 2024)",
+     "description": "The lecture discusses martingales and their powerful applications in solving problems in stochastic processes, including random walks, stopping times, and gambler’s ruin probabilities, highlighting how martingale properties simplify…"
+    }
+   ]
+  },
+  "multiple_regression": {
+   "courses": [
+    {
+     "title": "Statistics for Applications",
+     "url": "https://ocw.mit.edu/courses/18-443-statistics-for-applications-fall-2006/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course offers a broad treatment of statistics, concentrating on specific statistical techniques used in science and industry. Topics include: hypothesis testing and estimation, confidence intervals, chi-square tests, nonparametric…"
+    },
+    {
+     "title": "Probability and Statistics in Engineering",
+     "url": "https://ocw.mit.edu/courses/1-151-probability-and-statistics-in-engineering-spring-2005/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This class covers quantitative analysis of uncertainty and risk for engineering applications. Fundamentals of probability, random processes, statistics, and decision analysis are covered, along with random variables and vectors,…"
+    },
+    {
+     "title": "Political Science Laboratory",
+     "url": "https://ocw.mit.edu/courses/17-871-political-science-laboratory-spring-2012/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "This course introduces students to the conduct of political research using quantitative methodologies. The methods are examined in the context of specific political research activities like public opinion surveys, voting behavior,…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Video 3: Multiple Linear Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-3-multiple-linear-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 2: One-Variable Linear Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-2-one-variable-linear-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Linear Regression in R",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-linear-regression-in-r-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Logistic Regression Models",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-logistic-regression-models-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 6: Stochastic Processes I (cont.); Regression Analysis",
+     "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/18642-lecture-6-version-3_mp4/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": false,
+     "course": "18.642 Topics In Mathematics With Applications In Finance (Fall 2024)",
+     "description": "The lecture discusses martingales and their powerful applications in solving problems in stochastic processes, including random walks, stopping times, and gambler’s ruin probabilities, highlighting how martingale properties simplify…"
+    }
+   ]
+  },
+  "logistic_regression": {
+   "courses": [
+    {
+     "title": "Data Analysis: Statistical Modeling and Computation in Applications",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.419x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "A hands-on introduction to the interplay between statistics and computation for the analysis of real data. -- Part of the MITx MicroMasters program in Statistics and Data Science."
+    },
+    {
+     "title": "Introduction to Machine Learning",
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Machine learning methods are commonly used across engineering and sciences, from computer systems to physics. Moreover, commercial sites such as search engines, recommender systems (e.g., Netflix, Amazon), advertisers, and financial…"
+    },
+    {
+     "title": "Computational Data Science in Physics II",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+8.S50.2x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "This course provides realistic, contemporary examples of how computational methods apply to physics research. Topics include hypothesis testing, semi-parameteric methods, and deep learning. In the Final Project, you will analyze LHC data…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Video 3: Logistic Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-3-logistic-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Logistic Regression Models",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-logistic-regression-models-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Logistic Regression in R",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-logistic-regression-in-r-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 7: Interpreting the Model",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-7-interpreting-the-model-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Lecture 13: Classification",
+     "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-13-classification/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "6.0002 Introduction To Computational Thinking And Data Science (Fall 2016)",
+     "description": "Description: Prof. Guttag introduces supervised learning with nearest neighbor classification using feature scaling and decision trees. Instructor: John Guttag"
+    }
+   ]
+  },
+  "model_selection": {
+   "courses": [
+    {
+     "title": "Machine Learning with Python: from Linear Models to Deep Learning",
+     "url": "https://learn.mit.edu/courses/course-v1:MITxT+6.86x",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "An in-depth introduction to the field of machine learning, from linear models to deep learning and reinforcement learning, through hands-on Python projects. -- Part of the MITx MicroMasters program in Statistics and Data Science."
+    },
+    {
+     "title": "Introduction to Machine Learning",
+     "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/about",
+     "type": "course",
+     "offered_by": "MITx",
+     "free": true,
+     "license_cc": false,
+     "course": null,
+     "description": "Machine learning methods are commonly used across engineering and sciences, from computer systems to physics. Moreover, commercial sites such as search engines, recommender systems (e.g., Netflix, Amazon), advertisers, and financial…"
+    },
+    {
+     "title": "Projection Theory",
+     "url": "https://ocw.mit.edu/courses/18-156-projection-theory-spring-2025/",
+     "type": "course",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": null,
+     "description": "The class studies projection theory, starting from the first questions and building up to recent developments. Projection theory studies how a set X behaves under different orthogonal projections. Questions of this type aren’t usually…"
+    }
+   ],
+   "videos": [
+    {
+     "title": "Video 7: Cross-Validation",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-7-cross-validation-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 4: Logistic Regression Models",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-4-logistic-regression-models-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 6: Cross-Validation",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-6-cross-validation-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 5: Putting it all Together",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-5-putting-it-all-together-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    },
+    {
+     "title": "Video 3: Multiple Linear Regression",
+     "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/video-3-multiple-linear-regression-0/",
+     "type": "video",
+     "offered_by": "MIT OpenCourseWare",
+     "free": true,
+     "license_cc": true,
+     "course": "15.071 The Analytics Edge (Spring 2017)",
+     "description": ""
+    }
+   ]
+  }
+ }
+}

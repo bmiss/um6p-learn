@@ -1,0 +1,20 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+vendor/
+*.db
+evaluation/results/
+.streamlit/secrets.toml
+
+# Data: only the course index is published (the deployed tutor needs it).
+# The source PDFs stay local; rebuild the index with ingest.py.
+data/*
+!data/indexes/
+data/indexes/*
+!data/indexes/documents.json
+!data/indexes/embeddings.npy
+
+# Not part of the app
+*.docx
+*:Zone.Identifier

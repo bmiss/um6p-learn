@@ -1,0 +1,1758 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "created": "2026-12-06T18:32:52+00:00",
+  "documents": [
+    {
+      "id": "chunk_0",
+      "source": "Lecture_01.pdf",
+      "page": 1,
+      "text": "MBAT 3: Predictive Analytics & Machine Learning – Statistical Foundations Badr Missaoui Africa Business School 2026"
+    },
+    {
+      "id": "chunk_1",
+      "source": "Lecture_01.pdf",
+      "page": 2,
+      "text": "Review of Basic Probability Concepts Probability gives us a concise way to discuss quantities we do not yet know. ▶What will quarterly revenue be for a new online service? ▶What return should we expect from a portfolio next year? ▶How often will users click a specific digital advertisement? Each question requires estimating or predicting an unknown. 2/51"
+    },
+    {
+      "id": "chunk_2",
+      "source": "Lecture_01.pdf",
+      "page": 3,
+      "text": "Random Variables Random variables are numerical summaries of outcomes that are uncertain. There is a list, or range, of possible outcomes, and we attach probabilities to them. Example. A website shows two product recommendations to a visitor. Let X be the number of recommendations that receive a click. The value of X is uncertain before the visit occurs; X is the random variable representing the outcome. 3/51"
+    },
+    {
+      "id": "chunk_3",
+      "source": "Lecture_01.pdf",
+      "page": 4,
+      "text": "Probability Probability is a language for communicating uncertainty. We assign a number between 0 and 1 to describe how likely an event is. 1. If an event A is certain, then P(A) = 1. 2. An event either occurs or it does not: P(A) = 1 −P(not A). 3. If A and B are mutually exclusive, P(A or B) = P(A) + P(B). 4. If A and B are independent, P(A and B) = P(A)P(B). 4/51"
+    },
+    {
+      "id": "chunk_4",
+      "source": "Lecture_01.pdf",
+      "page": 5,
+      "text": "Probability Distribution A probability distribution describes how a random variable behaves. Example. Suppose two independent visitors each have a 50% chance of clicking an ad. Let X denote the number of clicks. X =      0 with probability 1/4, 1 with probability 1/2, 2 with probability 1/4. X is a discrete random variable. Question. What is P(X = 0)? What is P(X ≥1)? 5/51"
+    },
+    {
+      "id": "chunk_5",
+      "source": "Lecture_01.pdf",
+      "page": 6,
+      "text": "Distribution Example: Two Ad Impressions The probability table for the number of ad clicks is x 0 1 2 P(X = x) 1/4 1/2 1/4 The table is useful because it converts a business uncertainty into a set of numbers. ▶P(X = 0) = 1/4. ▶P(X ≥1) = P(X = 1) + P(X = 2) = 3/4. 6/51"
+    },
+    {
+      "id": "chunk_6",
+      "source": "Lecture_01.pdf",
+      "page": 7,
+      "text": "A Business Streak A sales representative closes at least one deal on each of 44 consecutive working days. ▶Suppose the representative has four independent qualified leads each day. ▶Suppose each lead closes with probability 0.30. What probability should we attach to this kind of 44-day streak? A second representative has a 0.325 closing probability per lead and we ask about a 56-day streak. 7/51"
+    },
+    {
+      "id": "chunk_7",
+      "source": "Lecture_01.pdf",
+      "page": 8,
+      "text": "A Business Streak Let Ai be the event that the representative closes at least one deal on day i. P(44-day streak) = P(A1 ∩A2 ∩· · · ∩A44) = P(A1)P(A2) · · · P(A44). Now P(A1) = 1 −P(no deal on day 1) = 1 −(0.70)4 = 0.76. So the 44-day streak probability is (0.76)44 = 0.0000057. 8/51"
+    },
+    {
+      "id": "chunk_8",
+      "source": "Lecture_01.pdf",
+      "page": 9,
+      "text": "A Business Streak There are three basic interpretations. ▶For one specific representative starting today, this is a very unlikely run. ▶That does not mean such a run will never happen somewhere: large organizations run many trials over time. ▶The stronger representative has 1 −(0.675)4 = 0.792, and a 56-day streak probability of (0.792)56 = 2.13 × 10−6. Rare does not mean impossible; it means we need a scale for the opportunity set. 9/51"
+    },
+    {
+      "id": "chunk_9",
+      "source": "Lecture_01.pdf",
+      "page": 10,
+      "text": "Conditional, Joint and Marginal Distributions Probability also describes outcomes involving more than one variable. We need to measure how beliefs about one variable change when another variable is observed. General notation: ▶P(X = x, Y = y) is the joint probability of X = x and Y = y. ▶P(X = x | Y = y) is the conditional probability of X = x given Y = y. ▶P(X = x) is the marginal probability of X = x. 10/51"
+    },
+    {
+      "id": "chunk_10",
+      "source": "Lecture_01.pdf",
+      "page": 11,
+      "text": "Independence Two random variables X and Y are independent if P(Y = y | X = x) = P(Y = y) for all possible values of x and y. Knowing X = x gives no extra information about Y . Example. Two independent customer visits occur. What is the probability the second visitor buys, given that the first visitor did not buy? If visits are independent, the first outcome gives no information about the second. 11/51"
+    },
+    {
+      "id": "chunk_11",
+      "source": "Lecture_01.pdf",
+      "page": 12,
+      "text": "Conditional, Joint and Marginal Distributions Relationship between the joint and the marginal: P(x) = X y P(x, y), P(y) = X x P(x, y). The joint distribution is the full table; conditional and marginal probabilities are summaries of that table. 12/51"
+    },
+    {
+      "id": "chunk_12",
+      "source": "Lecture_01.pdf",
+      "page": 13,
+      "text": "Bayes Rule Relationship between the joint and the conditional: P(x, y) = P(x)P(y | x) = P(y)P(x | y). Computing P(x | y) from P(x) and P(y | x) is Bayes theorem: P(x | y) = P(y, x) P(y) = P(y, x) P x P(y, x) = P(y | x)P(x) P x P(y | x)P(x). Bayes rule links conditional, joint, and marginal distributions. In applications, the quantities on the right-hand side are the inputs: a prior and a likelihood. 13/51"
+    },
+    {
+      "id": "chunk_13",
+      "source": "Lecture_01.pdf",
+      "page": 14,
+      "text": "Bayes Rule Key fact: P(x | y) is generally different from P(y | x). Example. Most analysts would agree that P(high intent | purchase) ≈1, while P(purchase | high intent) ≪1. The reason is the base rate: only a small fraction of high-intent visitors actually buy during a given session. 14/51"
+    },
+    {
+      "id": "chunk_14",
+      "source": "Lecture_01.pdf",
+      "page": 15,
+      "text": "Dependence Plays a Huge Role Suppose two data centers fail in the same month. Under an independence assumption: P(F1, F2) = P(F1)P(F2) = (1/8500)(1/8500) = 1/72,250,000. If the failures share a common supplier or common weather exposure, dependence matters: P(F1, F2) = P(F1)P(F2 | F1) = (1/8500)(1/100) = 1/850,000. That is a large difference. The modeling assumption changes the conclusion. 15/51"
+    },
+    {
+      "id": "chunk_15",
+      "source": "Lecture_01.pdf",
+      "page": 16,
+      "text": "Random Variables: Expectation E(X) The expected value of a random variable is a weighted average of the values that X can take. The weights are probabilities. E(X) = X x xP(X = x). If there are n equally likely outcomes x1, . . . , xn, then E(X) = x1 + x2 + · · · + xn n . 16/51"
+    },
+    {
+      "id": "chunk_16",
+      "source": "Lecture_01.pdf",
+      "page": 17,
+      "text": "Random Variables: Expectation E(X) The expected value is a probability-weighted average: E(X) = X x xP(X = x). We can also calculate the second moment: E(X 2) = X x x2P(X = x). The second moment is useful because it leads directly to variance. 17/51"
+    },
+    {
+      "id": "chunk_17",
+      "source": "Lecture_01.pdf",
+      "page": 18,
+      "text": "Standard Deviation sd(X) and Variance Var(X) The variance is Var(X) = E \u0000(X −E(X))2\u0001 . A convenient computational formula is Var(X) = E(X 2) −E(X)2. The standard deviation is the square root of the variance: sd(X) = p Var(X). 18/51"
+    },
+    {
+      "id": "chunk_18",
+      "source": "Lecture_01.pdf",
+      "page": 19,
+      "text": "Example: E(X) and Var(X) Two sales teams have different risk profiles for the number of deals sold in a day. Deals sold X Mean Variance sd Team 0 1 2 3 E(X) Var(X) p Var(X) Steady Team 0 0.5 0.5 0 1.5 0.25 0.5 Spike Team 0.5 0 0 0.5 1.5 2.25 1.5 They have the same mean, but very different variability. 19/51"
+    },
+    {
+      "id": "chunk_19",
+      "source": "Lecture_01.pdf",
+      "page": 20,
+      "text": "Expectation and Variance For the steady team: E(S) = (1/2)(1) + (1/2)(2) = 1.5, Var(S) = E(S2) −E(S)2 = (1/2)(1)2 + (1/2)(2)2 −(1.5)2 = 0.25. For the spike team: E(R) = (1/2)(0) + (1/2)(3) = 1.5, Var(R) = (1/2)(0)2 + (1/2)(3)2 −(1.5)2 = 2.25. 20/51"
+    },
+    {
+      "id": "chunk_20",
+      "source": "Lecture_01.pdf",
+      "page": 21,
+      "text": "Expectation and Variance What do the calculations say about long-run behavior? ▶The steady team and the spike team have the same expected number of deals sold. ▶The steady team is more predictable because it has lower variance. ▶The standard deviations are 0.5 and 1.5, respectively. ▶When two choices have the same mean, lower variance is often preferred. 21/51"
+    },
+    {
+      "id": "chunk_21",
+      "source": "Lecture_01.pdf",
+      "page": 22,
+      "text": "Covariance Suppose we have two random variables X and Y . We want to measure whether they move together or in opposite directions. The covariance is Cov(X, Y ) = E ((X −E(X))(Y −E(Y ))) . In terms of the joint probability distribution, Cov(X, Y ) = X x,y (x −E(X))(y −E(Y ))P(x, y). 22/51"
+    },
+    {
+      "id": "chunk_22",
+      "source": "Lecture_01.pdf",
+      "page": 23,
+      "text": "Correlation The correlation is Corr(X, Y ) = Cov(X, Y ) sd(X)sd(Y ). ▶What are the units of Corr(X, Y )? None: it is unit-free. ▶−1 ≤Corr(X, Y ) ≤1. If Cov(Sales, Economy) = 5, sd(Sales) = 2, sd(Economy) = 3.5, then Corr = 5 2 × 3.5 = 5 7 = 0.714. 23/51"
+    },
+    {
+      "id": "chunk_23",
+      "source": "Lecture_01.pdf",
+      "page": 24,
+      "text": "Linear Combinations of Random Variables Let a and b be constants. Two key properties are E(aX + bY ) = aE(X) + bE(Y ), Var(aX + bY ) = a2Var(X) + b2Var(Y ) + 2abCov(X, Y ). The covariance term is what makes diversification and aggregation interesting. 24/51"
+    },
+    {
+      "id": "chunk_24",
+      "source": "Lecture_01.pdf",
+      "page": 25,
+      "text": "Steady and Spike Teams What happens if we combine the steady and spike teams? Suppose Cov(S, R) = −1, a = b = 1 2. Then E \u00121 2S + 1 2R \u0013 = 1 2E(S) + 1 2E(R) = 1.5. The variance is Var \u00121 2S + 1 2R \u0013 = 1 4(0.25) + 1 4(2.25) + 2 \u00121 2 \u0013 \u00121 2 \u0013 (−1) = 0.125. Much lower! 25/51"
+    },
+    {
+      "id": "chunk_25",
+      "source": "Lecture_01.pdf",
+      "page": 26,
+      "text": "Building a Portfolio of ETFs What investment decision is appropriate for you? ETF = exchange-traded fund. There are many funds to choose from. ▶Which assets should you include? ▶How much weight should each asset receive? ▶How do expected return and risk interact? There is no free lunch: return usually requires accepting some risk. 26/51"
+    },
+    {
+      "id": "chunk_26",
+      "source": "Lecture_01.pdf",
+      "page": 27,
+      "text": "Building a Portfolio of ETFs: Assignment 1 Vanguard and other providers offer many ETF combinations. 1. Stocks and bonds: SPY and TLT. 2. Growth and value: VUG and VTV. 3. Europe and China: VGK and FXI. Let P = aX + bY be your portfolio. What values of a and b do you choose? 27/51"
+    },
+    {
+      "id": "chunk_27",
+      "source": "Lecture_01.pdf",
+      "page": 28,
+      "text": "Bernoulli Distribution Let X represent success (X = 1) or failure (X = 0). ▶A Bernoulli process has P(X = 1) = p and P(X = 0) = 1 −p. ▶We assume trials are independent. The probability of two successes in a row is P(X1 = 1, X2 = 1) = P(X1 = 1)P(X2 = 1) = p2. A binomial distribution counts successes in a Bernoulli process. 28/51"
+    },
+    {
+      "id": "chunk_28",
+      "source": "Lecture_01.pdf",
+      "page": 29,
+      "text": "Binomial Distribution Let X denote the number of successes in n independent trials, where each trial has probability p of success. Then X ∼Bin(n, p). The probability mass function of X is P(X = x) = \u0012n x \u0013 px(1 −p)n−x, x = 0, 1, . . . , n. For a binomial distribution with parameters n and p, Expected value µ = E(X) = np Variance σ2 = Var(X) = np(1 −p) 29/51"
+    },
+    {
+      "id": "chunk_29",
+      "source": "Lecture_01.pdf",
+      "page": 30,
+      "text": "Binomial: Quality Control Example A company knows that 5% of the products coming off a production line are defective. Suppose 8 products are selected at random and their conditions are independent. What is the probability of observing exactly 2 defective products? X ∼Bin(8, 0.05) P(X = 2) = \u00128 2 \u0013 (0.05)2(0.95)6 ≈0.0515. Therefore, P(X = 2) ≈5.15% . 30/51"
+    },
+    {
+      "id": "chunk_30",
+      "source": "Lecture_01.pdf",
+      "page": 31,
+      "text": "Historical Demand Data Suppose we have historical daily order counts. Channel Orders yesterday Orders today Search ads 2 1 Email 5 1 Referral 1 2 Direct 3 0 ... ... ... Tomorrow, we must allocate capacity across two channels. How can we predict the outcome? 31/51"
+    },
+    {
+      "id": "chunk_31",
+      "source": "Lecture_01.pdf",
+      "page": 32,
+      "text": "Poisson Distribution The Poisson distribution counts events over a fixed period or region. Given a rate λ, P(X = x) = e−λλx x! , x = 0, 1, 2, 3, . . . The mean and variance are Expected value µ = E(X) = λ Variance σ2 = Var(X) = λ λ is the rate at which the event occurs. 32/51"
+    },
+    {
+      "id": "chunk_32",
+      "source": "Lecture_01.pdf",
+      "page": 33,
+      "text": "Poisson Model for Service Demand We can model support tickets as Poisson counts. ▶Estimate λ using a historical average. ▶Compare empirical counts to the Poisson probabilities. 0 1 2 3 4 5 0 0.1 0.2 0.3 0.4 Tickets Probability Poisson Data 33/51"
+    },
+    {
+      "id": "chunk_33",
+      "source": "Lecture_01.pdf",
+      "page": 34,
+      "text": "Expected Demand by Channel Each channel can receive an intensity score and a friction score. We adjust baseline demand estimates using these ratings. Channel Visits Orders Demand strength Friction weakness Search 87 67 1.46 0.52 Email 83 74 1.61 0.57 Referral 80 65 1.41 0.48 Direct 69 64 1.39 0.78 Social 60 53 1.15 0.80 Affiliate 59 53 1.15 1.04 34/51"
+    },
+    {
+      "id": "chunk_34",
+      "source": "Lecture_01.pdf",
+      "page": 35,
+      "text": "Two-Channel Forecast Suppose we model tomorrow’s orders from Channel A and Channel B by independent Poisson variables. X = orders from Channel A, Y = orders from Channel B. We can estimate probabilities by simulation: import numpy as np np.random.seed(42) x = np.random.poisson(lam=0.6, size=100) y = np.random.poisson(lam=1.4, size=100) channel_b_wins = np.mean(x < y) tie = np.mean(x == y) print(\"Probability Channel B wins:\", channel_b_wins) print(\"Probability of a tie:\", tie) 35/51"
+    },
+    {
+      "id": "chunk_35",
+      "source": "Lecture_01.pdf",
+      "page": 36,
+      "text": "Demand Strength and Friction Poisson distribution with adjusted rates: ▶Channel B baseline away demand: 1.47. ▶Prediction: 1.47 × 1.46 × 1.37 = 2.95. ▶Channel A baseline home demand: 1.47. ▶Prediction: 1.47 × 0.85 × 0.52 = 0.65. Channel Expected orders 0 1 2 3 4 5 B 2.95 7 22 26 12 11 13 A 0.65 49 41 10 0 0 0 36/51"
+    },
+    {
+      "id": "chunk_36",
+      "source": "Lecture_01.pdf",
+      "page": 37,
+      "text": "Predictions A model is useful only through its predictions. ▶In our simulation, Channel B wins in 88 out of 100 runs. ▶We would act only when market pricing or operational cost is below that implied probability. ▶The most likely result is 0–3 orders. ▶If the actual result is 0–1, the model can still be reasonable if that event had nontrivial probability. 37/51"
+    },
+    {
+      "id": "chunk_37",
+      "source": "Lecture_01.pdf",
+      "page": 38,
+      "text": "Markets vs Analysts: The Battle of Probabilistic Models 0 20 40 60 80 0 10 20 Experiment number Return Model strategy Random strategy The lesson is the same: probabilistic models compete with other probability models. 38/51"
+    },
+    {
+      "id": "chunk_38",
+      "source": "Lecture_01.pdf",
+      "page": 39,
+      "text": "Continuous Random Variables Suppose we are predicting tomorrow’s return on the S&P 500. Several questions arise: ▶What is the random variable of interest? ▶How do we describe uncertainty about tomorrow’s outcome? ▶Instead of listing every possible value, we use intervals. The probability of an interval is the area under the probability density function. These are continuous random variables. 39/51"
+    },
+    {
+      "id": "chunk_39",
+      "source": "Lecture_01.pdf",
+      "page": 40,
+      "text": "Normal Distribution A normal random variable X with mean µ and variance σ2, X ∼N(µ, σ2), is defined by the probability density function f (x) = 1 σ √ 2π exp \u0012 −(x −µ)2 2σ2 \u0013 , −∞< x < ∞. The standard normal distribution is obtained when µ = 0, σ2 = 1, Important probability statements are P(−1.96 < Z < 1.96) ≈0.95. In Python, we can simulate observations from the standard normal distribution using x = np.random.normal(loc=0, scale=1, size=1000). 40/51"
+    },
+    {
+      "id": "chunk_40",
+      "source": "Lecture_01.pdf",
+      "page": 41,
+      "text": "pnorm and qnorm We can calculate probabilities and quantiles in python. print(norm.cdf(2.58)) # 0.9951 print(norm.cdf(1.96)) # 0.9750 print(norm.cdf(1.64)) # 0.9495 norm.ppf() is the inverse of norm.cdf(), and np.random.normal() can be used to simulate observations from a normal distribution. N = 1000 x = np.random.normal(0, 1, N) p = np.mean(x < 1.96) print(p) 41/51"
+    },
+    {
+      "id": "chunk_41",
+      "source": "Lecture_01.pdf",
+      "page": 42,
+      "text": "Normal Distribution with General Mean and Variance If X ∼N(µ, σ2), then P(µ −2.58σ < X < µ + 2.58σ) = 0.99, P(µ −1.96σ < X < µ + 1.96σ) = 0.95. So X falls within 2.58σ of its mean with probability 99%, and within about 2σ of its mean with probability 95%. 42/51"
+    },
+    {
+      "id": "chunk_42",
+      "source": "Lecture_01.pdf",
+      "page": 43,
+      "text": "Pictorially −3 −2 −1 0 1 2 3 z Examples of lower and upper tail areas: a lower tail area of 0.10 occurs at z = −1.28; an upper tail area of 0.05 occurs at z = 1.64. 43/51"
+    },
+    {
+      "id": "chunk_43",
+      "source": "Lecture_01.pdf",
+      "page": 44,
+      "text": "Example: A Market Crash How extreme was a one-month return of −21.76%? 1. Before the crash, suppose S&P 500 monthly returns averaged 1.2% with volatility 4.3%: X ∼N(0.012, 0.0432). Standardize: Z = X −µ σ = X −0.012 0.043 ∼N(0, 1). 2. The observed z-score is Z = −0.2176 −0.012 0.043 = −5.27. That is a five-sigma event. 44/51"
+    },
+    {
+      "id": "chunk_44",
+      "source": "Lecture_01.pdf",
+      "page": 45,
+      "text": "Bayes and AI Many applications in social media and business depend on Bayes-style updating. 1. Translation systems: billions of words processed each day. 2. Smart assistants: speech recognition. 3. Autonomous vehicles: perception and localization. Bayes helps solve these problems. 45/51"
+    },
+    {
+      "id": "chunk_45",
+      "source": "Lecture_01.pdf",
+      "page": 46,
+      "text": "Bayes and AI What does “AI” really mean? Think of an algorithm. Two distinguishing features of AI algorithms: 1. They typically reason with probabilities rather than certainties. 2. They require a mechanism for learning what instructions or actions to follow. 46/51"
+    },
+    {
+      "id": "chunk_46",
+      "source": "Lecture_01.pdf",
+      "page": 47,
+      "text": "“Personalization” = “Conditional Probability” Conditional probability is how AI systems express judgments given partial knowledge. Personalization runs on conditional probabilities estimated from large data sets where the user becomes the conditioning event. Many business applications follow this structure: ▶recommendation versus search, ▶personalized pricing, ▶targeted marketing, ▶fraud alerts and risk scoring. 47/51"
+    },
+    {
+      "id": "chunk_47",
+      "source": "Lecture_01.pdf",
+      "page": 48,
+      "text": "How Does a Streaming Service Give Recommendations? Will a subscriber like City Detectives, given that he or she liked Cyber Heist? Suppose 100 users in the database have seen both titles. Liked Cyber Heist Did not like it Liked City Detectives 56 6 Did not like it 14 24 Then P(likes City Detectives | likes Cyber Heist) = 56 56 + 14 = 80%. 48/51"
+    },
+    {
+      "id": "chunk_48",
+      "source": "Lecture_01.pdf",
+      "page": 49,
+      "text": "Bayes Classifier Let Y denote the output category and X the available information. Examples: ▶Y = fraud / no fraud and X = transaction characteristics, ▶Y = churn / no churn and X = customer behavior, ▶Y = preferred title and X = viewing history. A natural classification rule is to choose the most likely category given the observed information: bY = arg max y P(Y = y | X = x). This is the basic probabilistic idea behind a Bayes classifier. 49/51"
+    },
+    {
+      "id": "chunk_49",
+      "source": "Lecture_01.pdf",
+      "page": 50,
+      "text": "Test Marketing a New Product A company is developing a new product and runs a consumer test before launch. The objective is to update the probability of strong future sales. Suppose: ▶New products have high sales 8% of the time and low sales 92% of the time. ▶If sales will be high, the test is positive 70% of the time. ▶If sales will be low, the test is still positive 15% of the time. What is P(high sales | positive test)? 50/51"
+    },
+    {
+      "id": "chunk_50",
+      "source": "Lecture_01.pdf",
+      "page": 51,
+      "text": "Test Marketing: Updating the Sales Forecast Let H = high sales, L = low sales, Pos = positive test. First, P(Pos) = P(Pos | H)P(H) + P(Pos | L)P(L) = 0.70(0.08) + 0.15(0.92) = 0.194. Bayes rule gives P(H | Pos) = P(Pos | H)P(H) P(Pos) = 0.70(0.08) 0.194 ≈0.288. A positive market test raises the probability of high sales from 8% to about 28.8%. 51/51"
+    },
+    {
+      "id": "chunk_51",
+      "source": "Lecture_02.pdf",
+      "page": 1,
+      "text": "MBAT 3: Predictive Analytics & Machine Learning – Statistical Foundations Lecture 2 Estimation, Confidence Intervals, Hypothesis Testing, and A/B Testing"
+    },
+    {
+      "id": "chunk_52",
+      "source": "Lecture_02.pdf",
+      "page": 2,
+      "text": "From Probability to Statistical Inference In Lecture 1, probability described uncertainty when the model was known. Now we reverse the direction: Data −→Learn about an unknown population Statistical inference has four recurring goals: 1. Point estimation: produce one best guess. 2. Interval estimation: quantify uncertainty around that guess. 3. Hypothesis testing: evaluate a benchmark claim. 4. Prediction: anticipate future observations. 2/35"
+    },
+    {
+      "id": "chunk_53",
+      "source": "Lecture_02.pdf",
+      "page": 3,
+      "text": "Population, Sample, and Parameter Suppose a firm wants to know the average amount spent by all of its customers. ▶Population: all customers of interest. ▶Sample: the customers we actually observe. ▶Parameter: an unknown population quantity, such as µ or p. ▶Statistic: a quantity computed from the sample, such as ¯x or ˆp. Use a statistic to learn about a parameter. 3/35"
+    },
+    {
+      "id": "chunk_54",
+      "source": "Lecture_02.pdf",
+      "page": 4,
+      "text": "Point Estimates A point estimate is a single-number best guess of a population quantity. Population quantity Parameter Sample estimate Mean µ ¯x Variance σ2 s2 Standard deviation σ s Proportion p ˆp If 232 of 400 surveyed users say they would renew, ˆp = 232 400 = 0.58. But 0.58 alone does not tell us how precise the estimate is. 4/35"
+    },
+    {
+      "id": "chunk_55",
+      "source": "Lecture_02.pdf",
+      "page": 5,
+      "text": "Sample Mean and Sample Variance Given observations x1, . . . , xn, ¯x = 1 n n X i=1 xi estimates the population mean µ. The sample variance is s2 = 1 n −1 n X i=1 (xi −¯x)2, and it estimates the population variance σ2. These are point estimates. To quantify their reliability, we need to understand how they vary across repeated samples. 5/35"
+    },
+    {
+      "id": "chunk_56",
+      "source": "Lecture_02.pdf",
+      "page": 6,
+      "text": "Why Do Estimates Vary? Imagine drawing many random samples of the same size from the same population. Each sample gives a slightly different value of ¯X. The distribution of all possible values of a statistic is called its sampling distribution. For the sample mean, ¯X ≈N \u0012 µ, σ2 n \u0013 under normal sampling, or approximately for large samples. Larger samples produce more stable estimates. 6/35"
+    },
+    {
+      "id": "chunk_57",
+      "source": "Lecture_02.pdf",
+      "page": 7,
+      "text": "Standard Error The standard error is the standard deviation of the sampling distribution of an estimator. For the sample mean, SE( ¯X) = s √n. ▶s measures variability among individual observations. ▶SE( ¯X) measures variability of the estimated mean. ▶Increasing n reduces uncertainty at the rate 1/√n. To cut the standard error in half, we need about four times as many observations. 7/35"
+    },
+    {
+      "id": "chunk_58",
+      "source": "Lecture_02.pdf",
+      "page": 8,
+      "text": "A Simple Precision Example Suppose individual delivery times have a standard deviation of about 12 minutes. Then SE( ¯X) = 12 √n. Sample size n SE( ¯X) Interpretation 25 2.40 relatively noisy mean 100 1.20 twice as precise 400 0.60 four times as precise as n = 25 The individual variability has not changed. The estimate of the mean has become more precise. 8/35"
+    },
+    {
+      "id": "chunk_59",
+      "source": "Lecture_02.pdf",
+      "page": 9,
+      "text": "From a Point Estimate to an Interval Estimate A point estimate gives a center. A confidence interval adds a measure of uncertainty. estimate ± critical value × standard error For a large-sample 95% confidence interval for a mean, ¯x ± 1.96 s √n. 9/35"
+    },
+    {
+      "id": "chunk_60",
+      "source": "Lecture_02.pdf",
+      "page": 10,
+      "text": "Interpreting a 95% Confidence Interval The formal interpretation is based on repeated sampling. ▶Imagine repeatedly drawing samples in the same way. ▶Construct a 95% confidence interval from each sample. ▶About 95% of those intervals would contain the true population parameter. A particular interval either contains the fixed parameter or it does not. In business communication, we often describe the interval as a range of plausible values for the unknown parameter. 10/35"
+    },
+    {
+      "id": "chunk_61",
+      "source": "Lecture_02.pdf",
+      "page": 11,
+      "text": "Confidence Level, Margin of Error, and Sample Size For a mean, MOE = zα/2 s √n. Three forces control the width: ▶higher confidence ⇒wider interval; ▶larger sample size ⇒narrower interval; ▶more variable data ⇒wider interval. Common critical values: 90% : 1.645, 95% : 1.96, 99% : 2.576. 11/35"
+    },
+    {
+      "id": "chunk_62",
+      "source": "Lecture_02.pdf",
+      "page": 12,
+      "text": "When the Population Standard Deviation Is Unknown In practice, σ is usually unknown. For small samples, replacing σ by s adds uncertainty. We therefore use Student’s t-distribution: ¯x ± tn−1,α/2 s √n. ▶The t-distribution has heavier tails than the normal distribution. ▶With small n, confidence intervals are wider. ▶As n grows, the t-distribution approaches the normal distribution. 12/35"
+    },
+    {
+      "id": "chunk_63",
+      "source": "Lecture_02.pdf",
+      "page": 13,
+      "text": "Example: Quality Control A coffee company claims that its capsules contain 10 grams on average. A quality analyst samples n = 10 capsules and obtains ¯x = 10.00, s = 0.087. The standard error is SE = 0.087 √ 10 ≈0.0275. Using t9,0.025 ≈2.262, 10.00 ± 2.262(0.0275) ≈(9.938, 10.062). Since 10 grams lies inside the interval, the data are compatible with a correctly centered process. 13/35"
+    },
+    {
+      "id": "chunk_64",
+      "source": "Lecture_02.pdf",
+      "page": 14,
+      "text": "Estimating a Proportion Many business outcomes are binary: ▶clicked / did not click; ▶purchased / did not purchase; ▶renewed / did not renew; ▶defaulted / did not default. If X successes occur among n observations, ˆp = X n . An approximate standard error is SE(ˆp) = r ˆp(1 −ˆp) n . Thus an approximate 95% confidence interval is ˆp ± 1.96 SE(ˆp). 14/35"
+    },
+    {
+      "id": "chunk_65",
+      "source": "Lecture_02.pdf",
+      "page": 15,
+      "text": "Example: Subscription Renewal A platform surveys 400 users and 232 say they intend to renew. ˆp = 232 400 = 0.58, SE(ˆp) = r 0.58(0.42) 400 ≈0.0247. Therefore, 0.58 ± 1.96(0.0247) = (0.532, 0.628). The estimate is 58%, but the data are also consistent with renewal rates somewhat above or below that value. 15/35"
+    },
+    {
+      "id": "chunk_66",
+      "source": "Lecture_02.pdf",
+      "page": 16,
+      "text": "Comparing Two Groups Business questions are often comparative. ▶Is conversion higher under a new checkout page? ▶Is mean delivery time lower under a new routing system? ▶Is customer satisfaction different across two service teams? For two independent proportions, ˆp1 −ˆp2 estimates p1 −p2, with standard error SE(ˆp1 −ˆp2) = s ˆp1(1 −ˆp1) n1 + ˆp2(1 −ˆp2) n2 . 16/35"
+    },
+    {
+      "id": "chunk_67",
+      "source": "Lecture_02.pdf",
+      "page": 17,
+      "text": "A/B Testing: The Business Question An online retailer tests two checkout pages. Page A Page B Purchases 1224 1296 No purchase 576 504 Total visitors 1800 1800 ˆpA = 0.68, ˆpB = 0.72. Page B is ahead by 4 percentage points. Real improvement or sampling noise? 17/35"
+    },
+    {
+      "id": "chunk_68",
+      "source": "Lecture_02.pdf",
+      "page": 18,
+      "text": "A/B Test: Confidence Interval for the Difference The observed difference is ˆpA −ˆpB = −0.04. The estimated standard error is approximately SE ≈0.0153. Therefore, −0.04 ± 1.96(0.0153) = (−0.070, −0.010). Because the interval is below zero, the data support a higher conversion rate for Page B. The confidence interval gives both the direction and the size of the effect. 18/35"
+    },
+    {
+      "id": "chunk_69",
+      "source": "Lecture_02.pdf",
+      "page": 19,
+      "text": "Hypothesis Testing A hypothesis test formalizes a benchmark claim about a population parameter. 1. State the null hypothesis H0. 2. State the alternative hypothesis H1. 3. Choose a significance level α. 4. Compute a test statistic. 5. Compute the p-value and make a decision. The null hypothesis is the reference position unless the data provide sufficiently strong evidence against it. 19/35"
+    },
+    {
+      "id": "chunk_70",
+      "source": "Lecture_02.pdf",
+      "page": 20,
+      "text": "Test Statistics A test statistic measures how far the estimate is from the null value in units of standard error. For a mean with known σ, Z = ¯X −µ0 σ/√n . If σ is unknown, T = ¯X −µ0 s/√n . The same principle extends to proportions, differences in means, and differences in proportions. 20/35"
+    },
+    {
+      "id": "chunk_71",
+      "source": "Lecture_02.pdf",
+      "page": 21,
+      "text": "p-Values The p-value measures how surprising the observed result would be if the null hypothesis were true. ▶Small p-value: the data are difficult to reconcile with H0. ▶Large p-value: the data are not unusual under H0. ▶The p-value is not the probability that H0 is true. At significance level α, p-value < α =⇒ reject H0. 21/35"
+    },
+    {
+      "id": "chunk_72",
+      "source": "Lecture_02.pdf",
+      "page": 22,
+      "text": "One-Sided or Two-Sided? The alternative hypothesis should be chosen from the business question. Question Null Alternative Different? H0 : θ = θ0 H1 : θ̸ = θ0 Greater? H0 : θ ≤θ0 H1 : θ > θ0 Lower? H0 : θ ≥θ0 H1 : θ < θ0 A one-sided test should be specified before looking at the results. 22/35"
+    },
+    {
+      "id": "chunk_73",
+      "source": "Lecture_02.pdf",
+      "page": 23,
+      "text": "A/B Test as a Hypothesis Test For the checkout experiment, suppose the product team wants to test whether Page B converts better. H0 : pB ≤pA, H1 : pB > pA. The observed difference is ˆpB −ˆpA = 0.04. Using the appropriate two-proportion test gives approximately Z ≈2.62, p ≈0.0044. At the 5% level, we reject H0. 23/35"
+    },
+    {
+      "id": "chunk_74",
+      "source": "Lecture_02.pdf",
+      "page": 24,
+      "text": "Statistical Significance Is Not the Whole Decision A statistically significant result does not automatically imply a good business decision. Always ask: ▶How large is the effect? ▶What is the uncertainty around that effect? ▶What is the economic value of the improvement? ▶What are implementation costs or risks? For Page B, a 4 percentage-point lift may be economically important—but that depends on traffic, margins, and implementation cost. 24/35"
+    },
+    {
+      "id": "chunk_75",
+      "source": "Lecture_02.pdf",
+      "page": 25,
+      "text": "Type I and Type II Errors Testing can produce two kinds of mistakes. H0 true H0 false Reject H0 Type I error Correct detection Do not reject H0 Correct decision Type II error α = P(reject H0 | H0 true). A very small sample may fail to detect an effect that really exists. This motivates the idea of statistical power. 25/35"
+    },
+    {
+      "id": "chunk_76",
+      "source": "Lecture_02.pdf",
+      "page": 26,
+      "text": "Python Lab Tutorial Estimation, Confidence Intervals, and A/B Testing"
+    },
+    {
+      "id": "chunk_77",
+      "source": "Lecture_02.pdf",
+      "page": 27,
+      "text": "Lab Objectives By the end of the lab, students should be able to: 1. compute sample statistics in Python; 2. calculate a standard error; 3. construct a confidence interval; 4. run a two-proportion A/B test; 5. interpret the output in business language. estimate →uncertainty →test →decision. 27/35"
+    },
+    {
+      "id": "chunk_78",
+      "source": "Lecture_02.pdf",
+      "page": 28,
+      "text": "Lab Setup import numpy as np from scipy import stats from statsmodels.stats.proportion import proportions_ztest np.random.seed(41000) 28/35"
+    },
+    {
+      "id": "chunk_79",
+      "source": "Lecture_02.pdf",
+      "page": 29,
+      "text": "Part 1: Sampling Variability Suppose customer order values have mean 80 and standard deviation 20. mu = 80 sigma = 20 n = 40 sample = np.random.normal(mu, sigma, n) sample_mean = np.mean(sample) sample_sd = np.std(sample, ddof=1) se = sample_sd / np.sqrt(n) sample_mean, sample_sd, se Question: which is usually larger—the sample standard deviation or the standard error? Why? 29/35"
+    },
+    {
+      "id": "chunk_80",
+      "source": "Lecture_02.pdf",
+      "page": 30,
+      "text": "Part 2: Confidence Interval for a Mean Construct a 95% t-interval for the mean order value. n = len(sample) tcrit = stats.t.ppf(0.975, df=n-1) ci = ( sample_mean - tcrit * se, sample_mean + tcrit * se ) ci Interpret the result in one sentence for a manager. 30/35"
+    },
+    {
+      "id": "chunk_81",
+      "source": "Lecture_02.pdf",
+      "page": 31,
+      "text": "Part 3: Confidence Interval for a Proportion A platform surveys 400 users and 232 say they intend to renew. x = 232 n = 400 phat = x / n se_p = np.sqrt(phat * (1 - phat) / n) ci_p = ( phat - 1.96 * se_p, phat + 1.96 * se_p ) phat, se_p, ci_p 31/35"
+    },
+    {
+      "id": "chunk_82",
+      "source": "Lecture_02.pdf",
+      "page": 32,
+      "text": "Part 4: A/B Test Use the checkout experiment. # Put B first so H1 is p_B > p_A successes = np.array([1296, 1224]) visitors = np.array([1800, 1800]) rates = successes / visitors rates z_stat, p_value = proportions_ztest( count=successes, nobs=visitors, alternative=\"larger\" ) z_stat, p_value 32/35"
+    },
+    {
+      "id": "chunk_83",
+      "source": "Lecture_02.pdf",
+      "page": 33,
+      "text": "Part 5: Confidence Interval Coverage Simulate repeated samples to see what 95% confidence means. mu = 100 sigma = 10 n = 20 N = 5000 covered = 0 for _ in range(N): x = np.random.normal(mu, sigma, n) mean = np.mean(x) sd = np.std(x, ddof=1) se = sd / np.sqrt(n) tcrit = stats.t.ppf(0.975, df=n-1) low = mean - tcrit * se high = mean + tcrit * se if low <= mu <= high: covered += 1 covered / N 33/35"
+    },
+    {
+      "id": "chunk_84",
+      "source": "Lecture_02.pdf",
+      "page": 34,
+      "text": "Lab Wrap-Up Before leaving the lab, students should be able to answer: 1. What is the difference between standard deviation and standard error? 2. What does a 95% confidence interval mean? 3. What does a small p-value tell us? 4. Why is random assignment important in an A/B test? 5. Why should business significance be considered in addition to statistical significance? 34/35"
+    },
+    {
+      "id": "chunk_85",
+      "source": "Lecture_02.pdf",
+      "page": 35,
+      "text": "Practice Exercise A company tests two versions of a subscription page. ▶Version A: 420 subscriptions from 1000 visitors. ▶Version B: 455 subscriptions from 1000 visitors. Use Python to: 1. estimate both conversion rates; 2. calculate the observed lift; 3. construct a 95% confidence interval for the difference; 4. test whether Version B converts better; 5. write a two-sentence recommendation to management. 35/35"
+    },
+    {
+      "id": "chunk_86",
+      "source": "Lecture_03.pdf",
+      "page": 1,
+      "text": "Business Statistics Lecture 03 Simple Linear Regression"
+    },
+    {
+      "id": "chunk_87",
+      "source": "Lecture_03.pdf",
+      "page": 2,
+      "text": "Where Are We in the Course? ▶Lecture 1: Probability describes uncertainty about outcomes. ▶Lecture 2: Inference uses a sample to estimate and test population quantities. ▶Lecture 3: Regression asks how a business outcome is related to an explanatory variable. Probability −→Estimation −→Relationships . The same confidence intervals and hypothesis tests from Lecture 2 will now be applied to regression coefficients. 2/49"
+    },
+    {
+      "id": "chunk_88",
+      "source": "Lecture_03.pdf",
+      "page": 3,
+      "text": "Our Running Business Qustion A retail company wants to understand whether its weekly digital advertising expenditure is associated with weekly sales. ▶X: advertising spending, measured in thousands of MAD. ▶Y : sales revenue, measured in thousands of MAD. ▶Twelve weeks of observations are available. Week 1 2 3 4 5 6 X 4 5 6 7 8 9 Y 42 48 44 61 55 68 Week 7 8 9 10 11 12 X 10 11 12 13 14 15 Y 71 69 78 86 82 98 3/49"
+    },
+    {
+      "id": "chunk_89",
+      "source": "Lecture_03.pdf",
+      "page": 4,
+      "text": "Always Start with a Scatterplot 4 6 8 10 12 14 16 40 60 80 100 Advertising (thousands of MAD) Sales (thousands of MAD) Before fitting a model: 1. Is the association positive or negative? 2. Does it look approximately linear? 3. Is there considerable scatter? 4/49"
+    },
+    {
+      "id": "chunk_90",
+      "source": "Lecture_03.pdf",
+      "page": 5,
+      "text": "Recall: Covariance and Correlation From Lecture 1, for two variables X and Y , Cov(X, Y ) = E \u0002(X −E[X])(Y −E[Y ]) \u0003. Correlation standardizes covariance: Corr(X, Y ) = Cov(X, Y ) p Var(X) p Var(Y ), −1 ≤Corr(X, Y ) ≤1. ▶Positive correlation means the variables tend to move in the same direction. ▶Negative correlation means they tend to move in opposite directions. ▶Correlation close to zero indicates little linear association. Next question: Can we quantify how much Y changes when X changes? 5/49"
+    },
+    {
+      "id": "chunk_91",
+      "source": "Lecture_03.pdf",
+      "page": 6,
+      "text": "From Association to a Conditional Mean A general regression model can be written as Y = f(X) + ε. The central object is the conditional mean, m(x) = E[Y | X = x]. If E[ε | X] = 0, then f(x) = m(x). In simple linear regression, we approximate the conditional mean by a straight line: E[Y | X = x] = β0 + β1x. The word simple means that we have one explanatory variable. 6/49"
+    },
+    {
+      "id": "chunk_92",
+      "source": "Lecture_03.pdf",
+      "page": 7,
+      "text": "The Simple Linear Regression Model For observations i = 1, . . . , n, we write Yi = β0 + β1Xi + εi. ▶β0 is the intercept: expected Y at X = 0. ▶β1 is the slope: expected change in Y for a one-unit increase in X. ▶εi is the error: other influences not captured by X. The model describes an average relationship; individual observations need not lie on the regression line. 7/49"
+    },
+    {
+      "id": "chunk_93",
+      "source": "Lecture_03.pdf",
+      "page": 8,
+      "text": "Interpret Coefficients in Business Units Suppose a fitted model is bY = 22.1 + 4.71X. Both variables are measured in thousands of MAD. ▶The fitted slope is 4.71: an additional 1,000 MAD of advertising is associated with about 4,710 MAD more expected weekly sales. ▶The intercept is 22.1: predicted sales at zero advertising are 22,100 MAD. Caution: The intercept need not be economically meaningful if X = 0 lies outside the observed data range. 8/49"
+    },
+    {
+      "id": "chunk_94",
+      "source": "Lecture_03.pdf",
+      "page": 9,
+      "text": "Fitted Values and Residuals A regression estimates coefficients bβ0 and bβ1. byi = bβ0 + bβ1xi. The residual is the observed outcome minus the fitted outcome: ei = yi −byi. ▶A positive residual means observed sales exceed fitted sales. ▶A negative residual means observed sales fall short of fitted sales. The fitted value estimates E[Y | X = xi]; it is not the actual sales amount. 9/49"
+    },
+    {
+      "id": "chunk_95",
+      "source": "Lecture_03.pdf",
+      "page": 10,
+      "text": "Ordinary Least Squares (OLS) How should we choose the fitted line? Ordinary least squares chooses the intercept and slope to minimize the sum of squared residuals: min b0,b1 S(b0, b1) = min b0,b1 n X i=1 (yi −β0 −β1xi)2. ▶Squaring prevents positive and negative errors from cancelling. ▶Large deviations receive greater weight than small deviations. 10/49"
+    },
+    {
+      "id": "chunk_96",
+      "source": "Lecture_03.pdf",
+      "page": 11,
+      "text": "Deriving the OLS Intercept At the least-squares minimum, the derivative with respect to b0 is zero: ∂S ∂β0 = −2 n X i=1 (yi −β0 −β1xi) = 0. Therefore, ¯y = β0 + β1¯x, and, at the fitted values, bβ0 = ¯y −bβ1¯x. Interpretation: The OLS fitted line passes through (¯x, ¯y). 11/49"
+    },
+    {
+      "id": "chunk_97",
+      "source": "Lecture_03.pdf",
+      "page": 12,
+      "text": "Deriving the OLS Slope Set tehe derivative with respect to β1 equal to zero: ∂S ∂β1 = −2 n X i=1 xi(yi −β0 −β1xi) = 0. Substitute β0 = ¯y −β1¯x and simplify: bβ1 = Pn i=1(xi −¯x)(yi −¯y) Pn i=1(xi −¯x)2 = Sxy Sxx . This is a direct connection with the covariance and variance of Lecture 1. 12/49"
+    },
+    {
+      "id": "chunk_98",
+      "source": "Lecture_03.pdf",
+      "page": 13,
+      "text": "A Useful Identity: Regression and Correlation Recall the sample covariance and standard deviations. For simple OLS regression with an intercept, bβ1 = d Cov(X, Y ) d Var(X) = rXY sY sX . This immediately gives two facts: ▶The slope has the same sign as the sample correlation. ▶The slope has units of Y per unit of X, whereas correlation is unit-free. 13/49"
+    },
+    {
+      "id": "chunk_99",
+      "source": "Lecture_03.pdf",
+      "page": 14,
+      "text": "Calculating the Line for Our Business Data For the twelve-week advertising–sales data, ¯x = 9.5, ¯y = 66.833, Sxx = 143, Sxy = 673. So bβ1 = 673 143 ≈4.706, bβ0 = 66.833 −4.706(9.5) ≈22.124. The fitted relationship is bY = 22.124 + 4.706X. The coefficients are computed from sample data: they are estimates, not known population parameters. 14/49"
+    },
+    {
+      "id": "chunk_100",
+      "source": "Lecture_03.pdf",
+      "page": 15,
+      "text": "The Fitted Regression Line 3 4 5 6 7 8 9 10 11 12 13 14 15 16 40 60 80 100 Advertising (thousands of MAD) Sales (thousands of MAD) Observed weeks OLS fitted line 15/49"
+    },
+    {
+      "id": "chunk_101",
+      "source": "Lecture_03.pdf",
+      "page": 16,
+      "text": "What Assumptions Are We Making? To interpret the coefficients as a conditional mean, a key requirement is E[εi | Xi] = 0. The classical linear model additionally assumes: 1. Linearity: E[Yi | Xi] = β0 + β1Xi. 2. Independent observations/errors: errors do not systematically move together. 3. Constant conditional variance: Var(εi | Xi) = σ2. 4. Normal errors when exact small-sample t and F inference is required. Important: OLS can be computed without normally distributed errors; normality is an additional assumption for exact classical inference. 16/49"
+    },
+    {
+      "id": "chunk_102",
+      "source": "Lecture_03.pdf",
+      "page": 17,
+      "text": "Residual Variability and Degrees of Freedom We have fitted two coefficients: bβ0 and bβ1. The residual sum of squares is RSS = n X i=1 (yi −byi)2. An estimate of the error variance is s2 e = RSS n −2 . For our example, RSS = 216.331, n = 12, and se = q 216.331/10 ≈4.651 (thousands of MAD). 17/49"
+    },
+    {
+      "id": "chunk_103",
+      "source": "Lecture_03.pdf",
+      "page": 18,
+      "text": "How Uncertain Is the Estimated Slope? Under the classical homoscedastic model, conditional on the observed predictors, Var( bβ1) = σ2 Sxx . Since σ is unknown, estimate its standard error by SE( bβ1) = se √Sxx . Here, SE( bβ1) = 4.651 √ 143 ≈0.389. This is the same idea of sampling uncertainty developed in Lecture 2. 18/49"
+    },
+    {
+      "id": "chunk_104",
+      "source": "Lecture_03.pdf",
+      "page": 19,
+      "text": "How Uncertain Is the Estimated intercept? The variance of ˆβ0 and ˆβ1 are Var(ˆβ0) = σ2 \" 1 n + ¯x2 P(xi −¯x)2 # , Var(ˆβ1) = σ2 P(xi −¯x)2 . An unbiased estimate of σ2 ˆσ2 = 1 n −2 n X i=1 (yi −ˆβ0 −ˆβ1xi)2. and ˆσ2 σ2 = χ2 n−2 n −2. (n −2) is called the degree of freedom (df). It is equal to the number of observations minus the number of estimated regression coefficients. 19/49"
+    },
+    {
+      "id": "chunk_105",
+      "source": "Lecture_03.pdf",
+      "page": 20,
+      "text": "Distributions of the estimates Using the least squares estimates, one can develop statistical inference procedures: confidence intervals, hypothesis tests, and goodness-of-fit tests. Under the assumption that ε ∼N(0, σ2), the sampling distribution of ˆβ0 and ˆβ1 are normal with mean β0 and β1 ˆβ1 ∼N β1, σ2 P(xi −¯x)2 ! ˆβ0 ∼N β0, σ2 1 n + ¯x2 P(xi −¯x)2 !! 20/49"
+    },
+    {
+      "id": "chunk_106",
+      "source": "Lecture_03.pdf",
+      "page": 21,
+      "text": "Student random variables ▶Start with Z ∼N(0, 1) is standard normal and G ∼χ2 ν independent of Z. ▶Compute T = Z q G ν ▶T has a Student distribution tν with ν degrees of freedom. 21/49"
+    },
+    {
+      "id": "chunk_107",
+      "source": "Lecture_03.pdf",
+      "page": 22,
+      "text": "F-random variables ▶Start with independent variables G1 ∼χ2 ν1 and G2 ∼χ2 ν1. ▶Compute F = G1/ν1 G2/ν2 ▶F has an F-distribution Fν1,ν2 with ν degrees of freedom. ▶Note that T ∼tν then T 2 ∼F1,ν 22/49"
+    },
+    {
+      "id": "chunk_108",
+      "source": "Lecture_03.pdf",
+      "page": 23,
+      "text": "Asymptotics Convergence In general, σ2 is unknown. We estimate it by ˆσ2 ˆβ0 −β0 SE(ˆβ0) ∼tn−2 and ˆβ1 −β1 SE(ˆβ1) ∼tn−2 23/49"
+    },
+    {
+      "id": "chunk_109",
+      "source": "Lecture_03.pdf",
+      "page": 24,
+      "text": "Confidence Intervals If the residuals are Normal, then an exact 1 −α confidence interval for β0 is given by ˆβ0 ± tn−2,α/2SE(ˆβ0) where tn−2,α/2 is the upper α/2 critical value of the tn−2 distribution and SE(ˆβ0) = ˆσ s 1 n + ¯x2 P(xi −¯x)2 A level 1 −α confidence interval for β1 is given by ˆβ1 ± tn−2,α/2SE(ˆβ1) where tn−2,α/2 is the upper α/2 critical value of the tn−2 distribution and SE(ˆβ1) = ˆσ2 P(xi −¯x)2 24/49"
+    },
+    {
+      "id": "chunk_110",
+      "source": "Lecture_03.pdf",
+      "page": 25,
+      "text": "Hypothesis Tests We are now in a position to perform statistical analysis concerning the usefulness of X as a predictor of Y . Suppose that we want to test that β1 is some pre-specified value β. To test the hypothesis H0 : β1 = β we use the test statistic T = ˆβ1 −β SE(ˆβ1) ∼tn−2 Reject H0 : β1 = β if |T| ≥tn−2,α/2 25/49"
+    },
+    {
+      "id": "chunk_111",
+      "source": "Lecture_03.pdf",
+      "page": 26,
+      "text": "Confidence Interval for the Slope Under independent normal errors, a (1 −α) confidence interval for β1 is bβ1 ± t1−α/2,n−2 SE( bβ1). For our example, t0.975,10 ≈2.228, so the 95% interval is 4.706 ± 2.228(0.389) ≈(3.840, 5.573) . The estimated association between advertising and weekly sales is positive, and this interval quantifies uncertainty about its size. 26/49"
+    },
+    {
+      "id": "chunk_112",
+      "source": "Lecture_03.pdf",
+      "page": 27,
+      "text": "Testing Whether the Predictor Matters Does advertising have a nonzero linear association with expected sales? H0 : β1 = 0, H1 : β1̸ = 0. Use the t-statistic T = bβ1 −0 SE( bβ1) . For our data, T = 4.706 0.389 ≈12.10 with 10 degrees of freedom. The two-sided p-value is approximately 2.7 × 10−7: reject H0 at the usual 5% level. 27/49"
+    },
+    {
+      "id": "chunk_113",
+      "source": "Lecture_03.pdf",
+      "page": 28,
+      "text": "Same Hypothesis-Testing Logic as Lecture 2 Recall the generic test statistic: estimate −null value standard error . Lecture 2 Testing a population mean: ¯X −µ0 s/√n Lecture 3 Testing a regression slope: bβ1 −β1,0 SE( bβ1) New setting, same statistical reasoning. 28/49"
+    },
+    {
+      "id": "chunk_114",
+      "source": "Lecture_03.pdf",
+      "page": 29,
+      "text": "Statistical Versus Business Significance The very small p-value means the data provide strong evidence of a nonzero association under the model assumptions. It does not answer the following questions: ▶Is the effect large enough to justify an advertising budget increase? ▶What is the profit margin on additional sales? ▶Is the relationship causal? ▶Will the same pattern persist in new weeks? Statistical significance and managerial usefulness are distinct concepts. 29/49"
+    },
+    {
+      "id": "chunk_115",
+      "source": "Lecture_03.pdf",
+      "page": 30,
+      "text": "How Well Does the Fitted Line Explain Variation? Define the total variation around the sample mean and the unexplained variation: TSS = n X i=1 (yi −¯y)2, RSS = n X i=1 (yi −byi)2. With an intercept, the OLS decomposition is TSS = ESS + RSS. The coefficient of determination is R2 = 1 −RSS TSS. It measures the share of the observed sample variation accounted for by the fitted line. 30/49"
+    },
+    {
+      "id": "chunk_116",
+      "source": "Lecture_03.pdf",
+      "page": 31,
+      "text": "Interpreting R2 in the Business Example For our twelve observations, TSS = 3383.667, RSS = 216.331. Hence R2 = 1 −216.331 3383.667 ≈0.936 . ▶About 93.6% of the variation in observed weekly sales is accounted for by the fitted linear relationship with advertising. ▶This does not prove that advertising caused 93.6% of sales. ▶A large in-sample R2 does not guarantee good future predictions. 31/49"
+    },
+    {
+      "id": "chunk_117",
+      "source": "Lecture_03.pdf",
+      "page": 32,
+      "text": "Connection Between Correlation and R2 In simple OLS regression with an intercept, R2 = r2 XY . This is another bridge to Lecture 1. Since R2 ≈0.936 and the fitted slope is positive, rXY ≈ √ 0.936 ≈0.967. Caution: Squaring the correlation removes its sign. Regression’s slope retains the direction of the relationship. 32/49"
+    },
+    {
+      "id": "chunk_118",
+      "source": "Lecture_03.pdf",
+      "page": 33,
+      "text": "Model Diagnostics: Look at the Residuals 4 6 8 10 12 14 16 −10 −5 0 5 10 Advertising (thousands of MAD) Residual (thousands of MAD) Questions: ▶Is there a curved pattern? ▶Does the scatter grow with X? ▶Are there unusually large residuals? We return to systematic diagnostics forthcoming lecture. 33/49"
+    },
+    {
+      "id": "chunk_119",
+      "source": "Lecture_03.pdf",
+      "page": 34,
+      "text": "Fisher test in Linear Regression F-test in simple linear regression ▶Full Model (FM): Y = β0 + β1X + ε ▶Reduced Model (RM): Y = β0 + ε The F statistic is: F = (SSE(RM) −SSE(FM))/(dfRM −dfFM) SSE(FM)/dfFM Reject H0 : RM is correct, if F ≥F1−α,1,n−2. 34/49"
+    },
+    {
+      "id": "chunk_120",
+      "source": "Lecture_03.pdf",
+      "page": 35,
+      "text": "Simple Linear Regression Coefficients: Estimate Std. Error t value Pr(>|t|) (Intercept) -0.3567 0.6923 -0.515 0.607 Bwt 4.0341 0.2503 16.119 <2e-16 *** Residual standard error: 1.452 on 142 degrees of freedom Multiple R-squared: 0.6466, Adjusted R-squared: 0.6441 F-statistic: 259.8 on 1 and 142 DF, p-value: < 2.2e-16 The null hypothesis and the reduced model hypothesis are rejected since the observed F = 259.8 is larger than F(0.05,1,142) = 5.1321 35/49"
+    },
+    {
+      "id": "chunk_121",
+      "source": "Lecture_03.pdf",
+      "page": 36,
+      "text": "Forecasting Interval ▶Suppose we want an interval which contains the predicted new observation ˆyn+1 = ˆβ0 + ˆβ1xn+1 + εn+1 with a certain probability. ▶ SE(ˆyn+1) = ˆσ s 1 + 1 n + (¯x −xn+1)2 P(xi −¯x)2 ▶Prediction interval is ˆβ0 + ˆβ1xn+1 ± tn−2,α/2SE(ˆyn+1) 36/49"
+    },
+    {
+      "id": "chunk_122",
+      "source": "Lecture_03.pdf",
+      "page": 37,
+      "text": "Our Example: Two Different Intervals At x0 = 12, the fitted sales value is by0 = 78.60 (thousands of MAD). ▶A 95% confidence interval for the conditional mean is approximately (74.91, 82.29) . ▶A 95% prediction interval for one future week is approximately (67.60, 89.60) . A future observation is harder to predict than the population mean at the same advertising budget. 37/49"
+    },
+    {
+      "id": "chunk_123",
+      "source": "Lecture_03.pdf",
+      "page": 38,
+      "text": "Do Not Confuse Interpolation and Extrapolation Our observed advertising budgets range from 4 to 15 thousand MAD. ▶Interpolation: predicting at X = 12, within the observed range. ▶Extrapolation: predicting at X = 30, far outside the observed range. Even if the line fits the existing data, the relationship could change outside that range. A good fit inside the data is not evidence of validity everywhere. 38/49"
+    },
+    {
+      "id": "chunk_124",
+      "source": "Lecture_03.pdf",
+      "page": 39,
+      "text": "Quick Understanding Check A manager receives the following regression report: bY = 25 + 3X, R2 = 0.70, p-value for slope = 0.003. 1. What does the slope mean? Include units. 2. Does R2 = 0.70 establish that X causes changes in Y ? 3. What does the p-value say under the regression assumptions? 4. What additional information would you need before taking a business decision? 39/49"
+    },
+    {
+      "id": "chunk_125",
+      "source": "Lecture_03.pdf",
+      "page": 40,
+      "text": "Lecture 03: What You Should Remember 1. Regression models a conditional mean, not every individual outcome. 2. OLS estimates a line by minimizing squared residuals. 3. The slope is linked to covariance and correlation. 4. Standard errors, confidence intervals and t tests apply to regression coefficients. 5. R2 describes in-sample fit, not causality or guaranteed predictive accuracy. 6. Intervals for a future observation are wider than intervals for a mean. 40/49"
+    },
+    {
+      "id": "chunk_126",
+      "source": "Lecture_03.pdf",
+      "page": 41,
+      "text": "Python Lab Tutorial Lecture 03: Simple Linear Regression"
+    },
+    {
+      "id": "chunk_127",
+      "source": "Lecture_03.pdf",
+      "page": 42,
+      "text": "Lab 1: Create the Dataset import numpy as np import pandas as pd import matplotlib.pyplot as plt import statsmodels.api as sm ads = np.arange(4, 16, dtype=float) # thousands of MAD sales = np.array([42, 48, 44, 61, 55, 68, 71, 69, 78, 86, 82, 98], dtype=float) df = pd.DataFrame({\"advertising\": ads, \"sales\": sales}) print(df.head()) print(df.describe()) Why do we need the units of both variables before interpreting regression results? 42/49"
+    },
+    {
+      "id": "chunk_128",
+      "source": "Lecture_03.pdf",
+      "page": 43,
+      "text": "Lab 2: Visualize Before Modeling plt.scatter(df[\"advertising\"], df[\"sales\"]) plt.xlabel(\"Advertising (thousands of MAD)\") plt.ylabel(\"Sales (thousands of MAD)\") plt.title(\"Advertising versus weekly sales\") plt.show() r = df[\"advertising\"].corr(df[\"sales\"]) print(\"Sample correlation:\", round(r, 3)) Question: What does a high positive correlation tell us? What does it not tell us? 43/49"
+    },
+    {
+      "id": "chunk_129",
+      "source": "Lecture_03.pdf",
+      "page": 44,
+      "text": "Lab 3: Calculate the Coefficients by Hand in Python Implement the mathematical formulas, before calling any regression library. x = df[\"advertising\"].to_numpy() y = df[\"sales\"].to_numpy() Sxx = np.sum((x - x.mean()) ** 2) Sxy = np.sum((x - x.mean()) * (y - y.mean())) b1 = Sxy / Sxx b0 = y.mean() - b1 * x.mean() print(\"Intercept:\", round(b0, 3)) print(\"Slope:\", round(b1, 3)) Expected approximate results: bβ0 = 22.124 and bβ1 = 4.706. 44/49"
+    },
+    {
+      "id": "chunk_130",
+      "source": "Lecture_03.pdf",
+      "page": 45,
+      "text": "Lab 4: Fit OLS with statsmodels X = sm.add_constant(df[\"advertising\"]) model = sm.OLS(df[\"sales\"], X).fit() print(model.params) print(model.summary()) Find and interpret: ▶the intercept and the slope; ▶the slope’s standard error, t-statistic and p-value; ▶the model R2. Check: Does the software slope match your manual computation? 45/49"
+    },
+    {
+      "id": "chunk_131",
+      "source": "Lecture_03.pdf",
+      "page": 46,
+      "text": "Lab 5: Fitted Values and Residuals df[\"fitted\"] = model.predict(X) df[\"residual\"] = df[\"sales\"] - df[\"fitted\"] fig, ax = plt.subplots(1, 2, figsize=(10, 4)) ax[0].scatter(df[\"advertising\"], df[\"sales\"]) ax[0].plot(df[\"advertising\"], df[\"fitted\"]) ax[0].set_title(\"Observed and fitted sales\") ax[1].scatter(df[\"advertising\"], df[\"residual\"]) ax[1].axhline(0, linestyle=\"--\") ax[1].set_title(\"Residuals\") plt.tight_layout() plt.show() 46/49"
+    },
+    {
+      "id": "chunk_132",
+      "source": "Lecture_03.pdf",
+      "page": 47,
+      "text": "Lab 6: Check R2 and Test the Slope rss = np.sum(df[\"residual\"] ** 2) tss = np.sum((y - y.mean()) ** 2) r_squared = 1 - rss / tss se_slope = model.bse[\"advertising\"] t_value = model.tvalues[\"advertising\"] p_value = model.pvalues[\"advertising\"] print(\"R-squared:\", round(r_squared, 3)) print(\"Slope SE:\", round(se_slope, 3)) print(\"t-statistic:\", round(t_value, 3)) print(\"p-value:\", p_value) Write a correct conclusion for H0 : β1 = 0, without claiming causality. 47/49"
+    },
+    {
+      "id": "chunk_133",
+      "source": "Lecture_03.pdf",
+      "page": 48,
+      "text": "Lab 7: Estimate Mean Sales and a Future Week new_budget = pd.DataFrame({\"const\": [1.0], \"advertising\": [12.0]}) prediction = model.get_prediction(new_budget) print(prediction.summary_frame(alpha=0.05)) The output includes: ▶mean_ci_lower / mean_ci_upper: confidence interval for average sales; ▶obs_ci_lower / obs_ci_upper: prediction interval for one new weekly sales observation. 48/49"
+    },
+    {
+      "id": "chunk_134",
+      "source": "Lecture_03.pdf",
+      "page": 49,
+      "text": "Lab 8: The Business Interpretation Submit a concise written answer to the following: 1. Explain the fitted slope in MAD, not only as a number. 2. Is the estimated linear association statistically significant? 3. How much of the observed sales variation does the line account for? 4. Why is the prediction interval wider than the confidence interval? 5. Can management conclude that raising the advertising budget will cause this increase in sales? Expected output: five clear sentences that a non-technical manager could understand. 49/49"
+    },
+    {
+      "id": "chunk_135",
+      "source": "Lecture_04.pdf",
+      "page": 1,
+      "text": "Business Statistics Lecture 04 Multiple Linear Regression"
+    },
+    {
+      "id": "chunk_136",
+      "source": "Lecture_04.pdf",
+      "page": 2,
+      "text": "Where Are We in the Course? ▶Lecture 3: Simple linear regression relates a business outcome to one explanatory variable. ▶Lecture 4: Real outcomes depend on several variables at once. Today’s outline 1. Specifying the multiple regression model and interpreting its coefficients. 2. Fitting the model by least squares, using matrix notation. 3. Inference: t tests, confidence intervals and F tests. 4. Goodness of fit: R2 and adjusted R2. 5. Prediction, and diagnostics for outliers and influential observations. 2/32"
+    },
+    {
+      "id": "chunk_137",
+      "source": "Lecture_04.pdf",
+      "page": 3,
+      "text": "Our Running Business Question The retailer from Lecture 3 knows that advertising is not the only driver of weekly sales. ▶Y : weekly sales revenue (thousands of MAD). ▶X1: advertising spending (thousands of MAD). ▶X2: average selling price of the product (MAD per unit). ▶X3: promotion indicator (1 if an in-store promotion ran that week, 0 otherwise). Question: How are sales related to each of these levers when the other two are held fixed? 3/32"
+    },
+    {
+      "id": "chunk_138",
+      "source": "Lecture_04.pdf",
+      "page": 4,
+      "text": "The Data: Twenty Weeks Week 1 2 3 4 5 6 7 8 9 10 Advertising X1 15 11 12 14 10 13 14 6 4 7 Price X2 50 49 49 52 53 53 60 57 54 60 Promotion X3 1 1 1 0 0 1 0 0 1 0 Sales Y 107 97 87 94 71 89 87 50 45 46 Week 11 12 13 14 15 16 17 18 19 20 Advertising X1 7 14 14 4 9 13 5 13 5 9 Price X2 48 47 54 46 46 53 52 59 54 53 Promotion X3 0 0 0 0 1 1 1 1 0 1 Sales Y 68 97 90 54 89 100 55 84 44 75 Sample correlations with sales: advertising 0.91, price −0.28, promotion 0.31. 4/32"
+    },
+    {
+      "id": "chunk_139",
+      "source": "Lecture_04.pdf",
+      "page": 5,
+      "text": "Why One Predictor Is Not Enough 4 6 8 10 12 14 16 40 60 80 100 Advertising (thousands of MAD) Sales (thousands of MAD) Promotion week No promotion ▶At the same advertising budget, promotion weeks tend to sell more. ▶Price varies too, and is not visible in this plot at all. ▶Advertising alone gives R2 = 0.835; the scatter around the line still hides the effect of price and promotion. 5/32"
+    },
+    {
+      "id": "chunk_140",
+      "source": "Lecture_04.pdf",
+      "page": 6,
+      "text": "The Multiple Linear Regression Model With p explanatory variables, for observations i = 1, . . . , n, Yi = β0 + β1xi1 + β2xi2 + · · · + βpxip + εi. Equivalently, the conditional mean is E[Y | x1, . . . , xp] = β0 + β1x1 + · · · + βpxp. For our retailer (p = 3): Salesi = β0 + β1 Advertisingi + β2 Pricei + β3 Promoi + εi. There are p + 1 = 4 unknown coefficients, plus the error variance σ2. 6/32"
+    },
+    {
+      "id": "chunk_141",
+      "source": "Lecture_04.pdf",
+      "page": 7,
+      "text": "Interpreting Coefficients: “Holding Everything Else Fixed” ▶βj is the expected change in Y for a one-unit increase in xj, holding all other predictors constant. ▶β1: extra expected sales (thousands of MAD) per extra thousand MAD of advertising, at a fixed price and promotion status. ▶β2: change in expected sales when the price rises by 1 MAD, at a fixed advertising budget and promotion status. ▶β3: difference in expected sales between promotion and non-promotion weeks with the same advertising and price. A multiple regression coefficient is a partial effect, not a total effect. 7/32"
+    },
+    {
+      "id": "chunk_142",
+      "source": "Lecture_04.pdf",
+      "page": 8,
+      "text": "Model Assumptions As in simple linear regression, the classical assumptions are: 1. Linearity: E[εi | X] = 0, so the mean of Y is linear in the coefficients. 2. Homoscedasticity: Var(εi | X) = σ2, the same for every observation. 3. Independence: the errors ε1, . . . , εn are uncorrelated. 4. Normality: εi ∼N(0, σ2), needed for exact t and F tests. 5. No perfect collinearity: no predictor is an exact linear combination of the others. Compactly: ε ∼N(0, σ2In), and the coefficients β0, . . . , βp are fixed constants. 8/32"
+    },
+    {
+      "id": "chunk_143",
+      "source": "Lecture_04.pdf",
+      "page": 9,
+      "text": "Matrix Form Stack the n observations:       y1 y2 ... yn       | {z } Y (n×1) =       1 x11 · · · x1p 1 x21 · · · x2p ... ... ... ... 1 xn1 · · · xnp       | {z } X (n×(p+1))       β0 β1 ... βp       | {z } β ((p+1)×1) +       ε1 ε2 ... εn       | {z } ε (n×1) Y = Xβ + ε. In our example, row i of X is (1, Advertisingi, Pricei, Promoi); e.g. week 1 is (1, 15, 50, 1). 9/32"
+    },
+    {
+      "id": "chunk_144",
+      "source": "Lecture_04.pdf",
+      "page": 10,
+      "text": "Least Squares Estimation Ordinary least squares chooses β to minimize the sum of squared errors SSE(β) = n X i=1 \u0010 yi −β0 − p X j=1 βjxij \u00112 = (Y −Xβ)⊤(Y −Xβ). Setting the gradient to zero gives the normal equations X⊤X bβ = X⊤Y. If X⊤X is invertible (no perfect collinearity), bβ = (X⊤X)−1X⊤Y. With p = 1, this reproduces the slope and intercept formulas from Lecture 3. 10/32"
+    },
+    {
+      "id": "chunk_145",
+      "source": "Lecture_04.pdf",
+      "page": 11,
+      "text": "Fitted Values, Residuals and the Hat Matrix The vector of fitted values is bY = X bβ = X(X⊤X)−1X⊤Y = PY, P = X(X⊤X)−1X⊤. P is the hat (or projection) matrix: it “puts the hat on Y ”. The residuals are e = Y −bY = (In −P)Y, Var(e) = σ2(In −P). ▶The diagonal entry hii of P is the leverage of observation i. ▶Residuals do not all have the same variance: Var(ei) = σ2(1 −hii). 11/32"
+    },
+    {
+      "id": "chunk_146",
+      "source": "Lecture_04.pdf",
+      "page": 12,
+      "text": "Estimating the Error Variance An unbiased estimator of σ2 is bσ2 = SSE n −p −1 , SSE = n X i=1 e2 i . ▶n −p −1 is the residual degrees of freedom: n observations minus the p + 1 estimated coefficients. ▶Under normality, (n −p −1) bσ2/σ2 ∼χ2 n−p−1, independently of bβ. Our example: SSE = 277.87 with n −p −1 = 20 −3 −1 = 16, so bσ = q 277.87/16 = 4.17 thousand MAD. 12/32"
+    },
+    {
+      "id": "chunk_147",
+      "source": "Lecture_04.pdf",
+      "page": 13,
+      "text": "Fitting the Model in Python import statsmodels.formula.api as smf model = smf.ols(\"sales ~ advertising + price + promo\", data=df).fit() print(model.summary()) Coefficient table from the output: coef std err t P>|t| [0.025 0.975] ------------------------------------------------------------------------------- Intercept 100.7596 12.164 8.283 0.000 74.972 126.547 advertising 4.9194 0.252 19.525 0.000 4.385 5.454 price -1.4575 0.226 -6.438 0.000 -1.937 -0.978 promo 6.3778 1.903 3.352 0.004 2.344 10.412 R-squared: 0.966 Adj. R-squared: 0.960 F-statistic: 151.2 Prob (F-statistic): 5.97e -12 Df Residuals: 16 Df Model: 3 13/32"
+    },
+    {
+      "id": "chunk_148",
+      "source": "Lecture_04.pdf",
+      "page": 14,
+      "text": "Reading Our Fitted Model [ Sales = 100.76 + 4.92 Advertising −1.46 Price + 6.38 Promo. ▶Advertising: each extra thousand MAD of advertising is associated with about 4.92 thousand MAD more sales, at a fixed price and promotion status. ▶Price: a 1 MAD price increase is associated with about 1.46 thousand MAD lower weekly sales, other things equal. ▶Promotion: promotion weeks sell about 6.38 thousand MAD more than comparable non-promotion weeks. ▶Intercept: not meaningful on its own: no week has zero advertising and a zero price. 14/32"
+    },
+    {
+      "id": "chunk_149",
+      "source": "Lecture_04.pdf",
+      "page": 15,
+      "text": "Inference on Individual Coefficients Under the model assumptions, bβ ∼N \u0000β, σ2(X⊤X)−1\u0001, SE( bβj) = bσ q [(X⊤X)−1]jj. For each j = 0, . . . , p, Tj = bβj −βj SE( bβj) ∼tn−p−1. ▶Test H0 : βj = 0 with t = bβj/ SE( bβj). ▶1 −α confidence interval: bβj ± t1−α/2, n−p−1 SE( bβj). Example: t0.975,16 = 2.120, so for advertising 4.919 ± 2.120 × 0.252 = (4.385, 5.454). 15/32"
+    },
+    {
+      "id": "chunk_150",
+      "source": "Lecture_04.pdf",
+      "page": 16,
+      "text": "Goodness of Fit: Decomposing the Variation n X i=1 (yi −¯y)2 | {z } SST = n X i=1 (byi −¯y)2 | {z } SSR + n X i=1 (yi −byi)2 | {z } SSE ▶SST: total variation in sales. ▶SSR: variation explained by the regression. ▶SSE: variation left in the residuals. The coefficient of determination is R2 = SSR SST = 1 −SSE SST. Example: SST = 8154.95, SSR = 7877.08, SSE = 277.87, so R2 = 0.966. 16/32"
+    },
+    {
+      "id": "chunk_151",
+      "source": "Lecture_04.pdf",
+      "page": 17,
+      "text": "Adjusted R2 R2 never decreases when a predictor is added, even a useless one. The adjusted R2 penalizes model size: R2 a = 1 −SSE/(n −p −1) SST/(n −1) = 1 − n −1 n −p −1 (1 −R2). Model p R2 R2 a Sales ∼Advertising 1 0.835 0.826 Sales ∼Advertising + Price + Promo 3 0.966 0.960 Adding price and promotion increases R2 a by a large margin, so the extra variables are worth their cost in degrees of freedom. 17/32"
+    },
+    {
+      "id": "chunk_152",
+      "source": "Lecture_04.pdf",
+      "page": 18,
+      "text": "The Overall F Test Is the model useful at all? Test H0 : β1 = β2 = · · · = βp = 0 vs. H1 : at least one βj̸ = 0. (The intercept β0 is not part of H0.) F = SSR/p SSE/(n −p −1) = MSR MSE H0 ∼Fp, n−p−1. Reject H0 at level α if F ≥F1−α; p, n−p−1. Example: F = 7877.08/3 277.87/16 = 151.2 ≫F0.95; 3,16 = 3.24, so at least one of the three levers is associated with sales. 18/32"
+    },
+    {
+      "id": "chunk_153",
+      "source": "Lecture_04.pdf",
+      "page": 19,
+      "text": "Testing a Subset of Coefficients: the Partial F Test Do q of the predictors add anything, given the others? Compare ▶Full model (FM): all p predictors; ▶Reduced model (RM): the q predictors under test removed, i.e. H0: their coefficients are all 0. F = \u0000SSE(RM) −SSE(FM) \u0001/q SSE(FM)/(n −p −1) H0 ∼Fq, n−p−1. Example: do price and promotion matter, given advertising? (q = 2) F = (1343.25 −277.87)/2 277.87/16 = 30.67 > F0.95; 2,16 = 3.63 (p-value ≈3 × 10−6). We reject H0: price and promotion jointly improve the model. 19/32"
+    },
+    {
+      "id": "chunk_154",
+      "source": "Lecture_04.pdf",
+      "page": 20,
+      "text": "Prediction for a New Week For a new predictor vector x⊤ 0 = (1, x01, . . . , x0p), the predicted value is by0 = x⊤ 0 bβ. ▶Confidence interval for the mean response: x⊤ 0 bβ ± t1−α/2, n−p−1 bσ q x⊤ 0 (X⊤X)−1x0. ▶Prediction interval for one new observation: x⊤ 0 bβ ± t1−α/2, n−p−1 bσ q 1 + x⊤ 0 (X⊤X)−1x0. Example: advertising = 12, price = 50, promotion = 1: by0 = 93.29, 95% CI (90.23, 96.36), 95% PI (83.94, 102.65). 20/32"
+    },
+    {
+      "id": "chunk_155",
+      "source": "Lecture_04.pdf",
+      "page": 21,
+      "text": "Diagnostics: Outliers, Leverage and Influence ▶Leverage hii: how unusual the predictors of observation i are. Rule of thumb: flag hii > 2(p + 1)/n. ▶Externally studentized residual: r∗ i = ei bσ(i) √1 −hii , bσ2 (i) = SSE(i) n −p −2, where SSE(i) is the SSE of the fit without observation i. Flag |r∗ i | > 2 (or > 3 for a strict rule). ▶Cook’s distance Di: how much all fitted values change when observation i is removed. Flag Di close to or above 1. Example: the threshold is 2 · 4/20 = 0.40 and the largest leverage is 0.34. Week 3 has r∗ 3 = −2.24, and the largest Cook’s distance is 0.21 (week 7). One |r∗| > 2 in 20 weeks is expected by chance, so no observation is a concern. 21/32"
+    },
+    {
+      "id": "chunk_156",
+      "source": "Lecture_04.pdf",
+      "page": 22,
+      "text": "Lecture 04: What You Should Remember 1. Multiple regression models E[Y | x1, . . . , xp] as a linear function of several predictors. 2. Each coefficient is a partial effect: the others are held fixed. 3. OLS: bβ = (X⊤X)−1X⊤Y and bσ2 = SSE/(n −p −1). 4. Use t tests for single coefficients and F tests for groups of coefficients. 5. Compare models of different size with R2 a, not R2. 6. Check leverage, studentized residuals and Cook’s distance before trusting the fit. 22/32"
+    },
+    {
+      "id": "chunk_157",
+      "source": "Lecture_04.pdf",
+      "page": 23,
+      "text": "Python Lab Tutorial Lecture 04: Multiple Linear Regression"
+    },
+    {
+      "id": "chunk_158",
+      "source": "Lecture_04.pdf",
+      "page": 24,
+      "text": "Lab 1: Create the Dataset import numpy as np import pandas as pd import matplotlib.pyplot as plt import statsmodels.api as sm import statsmodels.formula.api as smf df = pd.DataFrame({ \"advertising\": [15, 11, 12, 14, 10, 13, 14, 6, 4, 7, 7, 14, 14, 4, 9, 13, 5, 13, 5, 9], # thousands of MAD \"price\": [50, 49, 49, 52, 53, 53, 60, 57, 54, 60, 48, 47, 54, 46, 46, 53, 52, 59, 54, 53], # MAD per unit \"promo\": [1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1], # 1 = promotion week \"sales\": [107, 97, 87, 94, 71, 89, 87, 50, 45, 46, 68, 97, 90, 54, 89, 100, 55, 84, 44, 75], # thousands of MAD }) print(df.describe().round(2)) 24/32"
+    },
+    {
+      "id": "chunk_159",
+      "source": "Lecture_04.pdf",
+      "page": 25,
+      "text": "Lab 2: Explore Before Modeling print(df.corr().round(2)) fig, ax = plt.subplots(1, 3, figsize=(12, 3.5)) for a, col in zip(ax, [\"advertising\", \"price\", \"promo\"]): a.scatter(df[col], df[\"sales\"]) a.set_xlabel(col) a.set_ylabel(\"sales\") plt.tight_layout() plt.show() Questions: ▶Which predictor has the strongest linear association with sales? ▶Are the predictors strongly correlated with each other? Why does that matter? 25/32"
+    },
+    {
+      "id": "chunk_160",
+      "source": "Lecture_04.pdf",
+      "page": 26,
+      "text": "Lab 3: Least Squares by Hand with NumPy Implement bβ = (X⊤X)−1X⊤Y before calling a regression library. X = np.column_stack([np.ones(len(df)), df[[\"advertising\", \"price\", \"promo\"]]]) y = df[\"sales\"].to_numpy() # Solve the normal equations X’X b = X’y (more stable than inverting X’X) beta_hat = np.linalg.solve(X.T @ X, X.T @ y) print(\"beta_hat:\", beta_hat.round(3)) residuals = y - X @ beta_hat n, k = X.shape # k = p + 1 coefficients sigma2_hat = residuals @ residuals / (n - k) print(\"sigma_hat:\", round(np.sqrt(sigma2_hat), 3)) Expected results: bβ = (100.760, 4.919, −1.458, 6.378) and bσ = 4.167. 26/32"
+    },
+    {
+      "id": "chunk_161",
+      "source": "Lecture_04.pdf",
+      "page": 27,
+      "text": "Lab 4: Fit OLS with statsmodels model = smf.ols(\"sales ~ advertising + price + promo\", data=df).fit() print(model.summary()) print(model.params) # coefficient estimates print(model.conf_int()) # 95% confidence intervals Find and interpret: ▶each coefficient, in business units, “holding the others fixed”; ▶its standard error, t-statistic, p-value and 95% confidence interval; ▶R2, adjusted R2 and the overall F statistic. Check: Do the estimates match your NumPy computation? 27/32"
+    },
+    {
+      "id": "chunk_162",
+      "source": "Lecture_04.pdf",
+      "page": 28,
+      "text": "Lab 5: Compare Models with a Partial F Test simple = smf.ols(\"sales ~ advertising\", data=df).fit() print(\"Simple: R2 =\", round(simple.rsquared, 3), \" adj R2 =\", round(simple.rsquared_adj, 3)) print(\"Multiple: R2 =\", round(model.rsquared, 3), \" adj R2 =\", round(model.rsquared_adj, 3)) # H0: the price and promo coefficients are both zero print(sm.stats.anova_lm(simple, model)) df_resid ssr df_diff ss_diff F Pr(>F) 0 18.0 1343.247535 0.0 NaN NaN NaN 1 16.0 277.870701 2.0 1065.376834 30.672592 0.000003 Verify F = 30.67 with the formula from the lecture. 28/32"
+    },
+    {
+      "id": "chunk_163",
+      "source": "Lecture_04.pdf",
+      "page": 29,
+      "text": "Lab 6: Predict Sales for a Planned Week Next week the manager plans 12 thousand MAD of advertising, a price of 50 MAD and a promotion. new_week = pd.DataFrame({\"advertising\": [12], \"price\": [50], \"promo\": [1]}) pred = model.get_prediction(new_week) print(pred.summary_frame(alpha=0.05).round(2)) mean mean_se mean_ci_lower mean_ci_upper obs_ci_lower obs_ci_upper 0 93.29 1.45 90.23 96.36 83.94 102.65 Which interval should the manager use to plan stock for this particular week? 29/32"
+    },
+    {
+      "id": "chunk_164",
+      "source": "Lecture_04.pdf",
+      "page": 30,
+      "text": "Lab 7: Residual Diagnostics infl = model.get_influence() diag = pd.DataFrame({ \"leverage\": infl.hat_matrix_diag, \"stud_resid\": infl.resid_studentized_external, \"cooks_d\": infl.cooks_distance[0], }, index=df.index + 1) # index = week number print(diag.round(3).sort_values(\"cooks_d\", ascending=False).head()) n, p = len(df), 3 print(\"Leverage threshold:\", 2 * (p + 1) / n) fig, ax = plt.subplots(1, 2, figsize=(10, 4)) ax[0].scatter(model.fittedvalues, model.resid) ax[0].axhline(0, linestyle=\"--\") ax[0].set_xlabel(\"Fitted values\"); ax[0].set_ylabel(\"Residuals\") sm.qqplot(model.resid, line=\"s\", ax=ax[1]) plt.tight_layout() plt.show() 30/32"
+    },
+    {
+      "id": "chunk_165",
+      "source": "Lecture_04.pdf",
+      "page": 31,
+      "text": "Lab 8: The Business Interpretation Submit a concise written answer to the following: 1. Explain each slope in MAD, making clear what is held fixed. 2. Which of the three levers are statistically significant at the 5% level? 3. Is the multiple model better than advertising alone? Justify with R2 a and the partial F test. 4. Give the 95% prediction interval for the planned week and explain it to a manager. 5. Does any week look like an outlier or an influential observation? 6. Can management conclude that cutting the price by 1 MAD will cause a 1.46 thousand MAD increase in sales? 31/32"
+    },
+    {
+      "id": "chunk_166",
+      "source": "Lecture_04.pdf",
+      "page": 32,
+      "text": "Optional Practice Before Lecture 5 1. Change the sales of week 7 to 130. Recompute Cook’s distance. What happens to the coefficients? 2. Add a useless predictor: df[\"noise\"] = np.random.normal(size=20). Compare R2 and R2 a before and after. 3. Fit sales ~ advertising + price + promo + advertising:promo. How do you interpret the interaction coefficient? 4. Predict sales for a week with advertising = 30. Why should this forecast be treated with caution? 32/32"
+    },
+    {
+      "id": "chunk_167",
+      "source": "Lecture_05.pdf",
+      "page": 1,
+      "text": "MBAT 3: Predictive Analytics & Machine Learning – Statistical Foundations Lecture 05 Logistic Regression"
+    },
+    {
+      "id": "chunk_168",
+      "source": "Lecture_05.pdf",
+      "page": 2,
+      "text": "Where Are We in the Course? ▶Lectures 3–4: Linear regression explains a numerical outcome, such as sales revenue. ▶Lecture 5: Many business outcomes are yes/no: does a customer churn, default, click, buy? Today’s outline 1. Why linear regression fails for a binary outcome. 2. The logistic model: probabilities, odds and log-odds. 3. Logistic regression as a generalized linear model (GLM). 4. Estimation by maximum likelihood and iteratively reweighted least squares. 5. Inference, deviance and model selection with AIC and BIC. 6. Diagnostics and turning probabilities into business decisions. 2/31"
+    },
+    {
+      "id": "chunk_169",
+      "source": "Lecture_05.pdf",
+      "page": 3,
+      "text": "Our Running Business Question A subscription service (mobile and internet) wants to know which customers are likely to churn, i.e. cancel their subscription in the next quarter, so it can target retention offers. ▶Y : churn (1 if the customer left during the quarter, 0 otherwise). ▶X1: tenure, months as a customer. ▶X2: monthly charge, hundreds of MAD. ▶X3: number of support calls in the previous quarter. ▶X4: contract type (1 for an annual contract, 0 for month-to-month). ▶X5: customer age in years (used later to illustrate model selection). We observe n = 500 customers; 32.6% of them churned. 3/31"
+    },
+    {
+      "id": "chunk_170",
+      "source": "Lecture_05.pdf",
+      "page": 4,
+      "text": "A First Look at the Data First five customers churn tenure charge calls annual age 0 62 5.96 1 0 34 0 13 2.23 1 1 42 1 2 2.00 0 1 33 0 47 5.62 0 1 53 1 27 4.30 6 0 61 Churn rate by group Group Customers Churn rate Month-to-month 296 38.9% Annual contract 204 23.5% 0 support calls 112 16.1% 1 support call 178 27.0% 2 support calls 108 43.5% 3 support calls 71 45.1% 4 or more calls 31 58.1% The outcome is a 0/1 variable: what we want to model is the probability of churn. 4/31"
+    },
+    {
+      "id": "chunk_171",
+      "source": "Lecture_05.pdf",
+      "page": 5,
+      "text": "Why Not Use Linear Regression? 0 2 4 6 8 10 0 0.5 1 Support calls last quarter Probability of churn Observed churn rate Linear fit Logistic fit A linear model E[Y | x] = β0 + β1x for a binary Y : ▶predicts probabilities above 1 (here, beyond 8 calls) or below 0; ▶forces the same effect of one extra call at every level; ▶has non-constant error variance π(1 −π). The logistic curve stays between 0 and 1. 5/31"
+    },
+    {
+      "id": "chunk_172",
+      "source": "Lecture_05.pdf",
+      "page": 6,
+      "text": "The Logistic Regression Model Let πi = P(Yi = 1 | xi) = E[Yi | xi]. Logistic regression assumes πi = eβ0+β1xi1+···+βpxip 1 + eβ0+β1xi1+···+βpxip = 1 1 + e−ηi , ηi = x⊤ i β. Equivalently, using the logit function logit(z) = log \u0000z/(1 −z) \u0001, logit(πi) = log πi 1 −πi = β0 + β1xi1 + · · · + βpxip. ▶The right-hand side is the familiar linear predictor ηi, which can take any real value. ▶The logistic function maps ηi back to a probability in (0, 1). 6/31"
+    },
+    {
+      "id": "chunk_173",
+      "source": "Lecture_05.pdf",
+      "page": 7,
+      "text": "The Logistic Curve −6 −4 −2 0 2 4 6 0 0.2 0.4 0.6 0.8 1 Linear predictor η = x⊤β π = 1/(1 + e−η) ▶S-shaped, between 0 and 1. ▶η = 0 gives π = 0.5. ▶The curve is steepest at π = 0.5: a change in x moves the probability most when the outcome is most uncertain. ▶Near 0 or 1, the same change in x moves the probability very little. 7/31"
+    },
+    {
+      "id": "chunk_174",
+      "source": "Lecture_05.pdf",
+      "page": 8,
+      "text": "Odds, Log-Odds and Odds Ratios The odds of churn are π/(1 −π): e.g. π = 0.75 gives odds of 3 (“3 to 1”). The model says the log-odds are linear in the predictors. If xj increases by one unit, all else fixed, odds(xj + 1) odds(xj) = eβj. ▶eβj is the odds ratio: the factor by which the odds are multiplied. ▶βj > 0: odds increase (eβj > 1); βj < 0: odds decrease; βj = 0: no effect. ▶For a c-unit increase, the odds are multiplied by ecβj. Coefficients act on the log-odds; effects on probabilities depend on the starting point. 8/31"
+    },
+    {
+      "id": "chunk_175",
+      "source": "Lecture_05.pdf",
+      "page": 9,
+      "text": "Logistic Regression as a Generalized Linear Model A generalized linear model (GLM) has three components: 1. Random component: the distribution of Yi (from the exponential family). 2. Linear predictor: ηi = β0 + β1xi1 + · · · + βpxip. 3. Link function g: connects the mean to the predictor, g(E[Yi]) = ηi. Model Distribution of Y Link g(µ) Business example Linear regression Normal µ (identity) Weekly sales Logistic regression Bernoulli log µ 1−µ (logit) Churn yes/no Poisson regression Poisson log µ (log) Number of support calls Linear regression is the special case with a normal distribution and the identity link. 9/31"
+    },
+    {
+      "id": "chunk_176",
+      "source": "Lecture_05.pdf",
+      "page": 10,
+      "text": "Estimation by Maximum Likelihood Least squares is no longer appropriate. Each Yi is Bernoulli with probability πi, so the likelihood is L(β) = n Y i=1 P(Yi = yi | xi; β) = n Y i=1 πyi i (1 −πi)1−yi, and the log-likelihood is ℓ(β) = n X i=1 h yi log πi + (1 −yi) log(1 −πi) i . The maximum likelihood estimator bβ solves the score equations ∂ℓ ∂β = X⊤(Y −π) = 0. They are nonlinear in β: there is no closed form, so bβ is found numerically. 10/31"
+    },
+    {
+      "id": "chunk_177",
+      "source": "Lecture_05.pdf",
+      "page": 11,
+      "text": "Iteratively Reweighted Least Squares (IRLS) Newton’s method for the logistic log-likelihood is a sequence of weighted regressions: 1. Choose starting values β(0), e.g. β(0) = 0. 2. Compute fitted probabilities π(k) i = 1/ \u00001 + e−x⊤ i β(k)\u0001. 3. Form the diagonal weight matrix W with Wii = π(k) i (1 −π(k) i ). 4. Form the working response Z = Xβ(k) + W −1(Y −π(k)). 5. Update by weighted least squares of Z on X: β(k+1) = (X⊤WX)−1X⊤WZ. 6. Repeat steps 2–5 until β stops changing. At convergence, d Var( bβ) = (X⊤c WX)−1 gives the standard errors. In our example, IRLS converges in 6 iterations. 11/31"
+    },
+    {
+      "id": "chunk_178",
+      "source": "Lecture_05.pdf",
+      "page": 12,
+      "text": "Fitting the Model in Python import statsmodels.formula.api as smf model = smf.logit(\"churn ~ tenure + charge + calls + annual\", data=df).fit() print(model.summary()) Coefficient table from the output: coef std err z P>|z| [0.025 0.975] ------------------------------------------------------------------------------ Intercept -2.0576 0.448 -4.594 0.000 -2.935 -1.180 tenure -0.0480 0.006 -7.582 0.000 -0.060 -0.036 charge 0.6227 0.098 6.386 0.000 0.432 0.814 calls 0.5236 0.092 5.661 0.000 0.342 0.705 annual -1.0918 0.246 -4.441 0.000 -1.574 -0.610 Log - Likelihood: -236.38 LL -Null: -315.65 LLR p-value: 2.997e -33 Pseudo R-squ .: 0.2511 No. Observations : 500 Df Residuals: 495 12/31"
+    },
+    {
+      "id": "chunk_179",
+      "source": "Lecture_05.pdf",
+      "page": 13,
+      "text": "Reading Our Fitted Model logit(bπ) = −2.058 −0.048 Tenure + 0.623 Charge + 0.524 Calls −1.092 Annual. Predictor bβj Odds ratio eb βj Interpretation, all else fixed Tenure (month) −0.048 0.953 each month lowers the odds by 4.7% Charge (100 MAD) 0.623 1.864 +100 MAD multiplies the odds by 1.86 Support calls 0.524 1.688 each call raises the odds by 69% Annual contract −1.092 0.336 odds about 1/3 of month-to-month One extra year of tenure multiplies the odds by e12×(−0.048) = 0.56. 13/31"
+    },
+    {
+      "id": "chunk_180",
+      "source": "Lecture_05.pdf",
+      "page": 14,
+      "text": "From Coefficients to Probabilities Odds ratios are constant, but changes in probability are not. Compare two customers: Customer Tenure Charge Calls Contract bπ A: new, high bill, 4 calls 6 5.0 4 monthly 0.946 B: loyal, no complaints 48 3.0 0 annual 0.027 For customer A, bη = −2.058 −0.048(6) + 0.623(5.0) + 0.524(4) −1.092(0) = 2.86, bπ = 1/(1 + e−2.86) = 0.946. ▶95% confidence intervals: A (0.895, 0.973), B (0.014, 0.051). ▶A retention offer is far more likely to pay off for customer A. 14/31"
+    },
+    {
+      "id": "chunk_181",
+      "source": "Lecture_05.pdf",
+      "page": 15,
+      "text": "Inference on Individual Coefficients For large n, the MLE is approximately normal: bβ ≈N \u0000β, (X⊤c WX)−1\u0001, SE( bβj) = q [(X⊤c WX)−1]jj. ▶Wald test of H0 : βj = 0: zj = bβj/ SE( bβj) ≈N(0, 1). ▶1 −α confidence interval: bβj ± z1−α/2 SE( bβj). ▶Odds-ratio interval: exponentiate both endpoints. Example: for support calls, 0.524 ± 1.96 × 0.092 = (0.342, 0.705), so the odds ratio lies in (e0.342, e0.705) = (1.41, 2.02). Note: these are z tests, not t tests; the results rely on a large sample. 15/31"
+    },
+    {
+      "id": "chunk_182",
+      "source": "Lecture_05.pdf",
+      "page": 16,
+      "text": "Deviance The deviance measures lack of fit, playing the role of SSE in linear regression: D = −2 ℓ( bβ) = −2 n X i=1 h yi log bπi + (1 −yi) log(1 −bπi) i . ▶Null deviance D0: model with the intercept only (every bπi = ¯y). ▶Residual deviance D: the fitted model. Smaller is better. Deviance df Null model 631.31 499 Churn model (4 predictors) 472.76 495 McFadden’s pseudo-R2 = 1 −ℓ( bβ)/ℓ0 = 1 −236.38/315.65 = 0.251. It is not comparable to a linear-regression R2. 16/31"
+    },
+    {
+      "id": "chunk_183",
+      "source": "Lecture_05.pdf",
+      "page": 17,
+      "text": "The Likelihood Ratio Test To compare a reduced model (RM) nested in a full model (FM), with q fewer parameters: G = D(RM) −D(FM) = 2 \u0002ℓ(FM) −ℓ(RM) \u0003 H0 ≈χ2 q. Reject H0 (the q dropped coefficients are zero) if G ≥χ2 1−α; q. It is the analogue of the partial F test from Lecture 4. Test G p-value Decision (χ2 0.95; 1 = 3.84) All 4 predictors vs. null model (q = 4) 158.55 3 × 10−33 model is useful Drop monthly charge (q = 1) 47.32 6 × 10−12 keep charge Add customer age (q = 1) 0.88 0.348 age adds nothing 17/31"
+    },
+    {
+      "id": "chunk_184",
+      "source": "Lecture_05.pdf",
+      "page": 18,
+      "text": "Model Selection with AIC and BIC Information criteria trade off fit against complexity (k = number of estimated coefficients): AIC = D + 2k, BIC = D + k log n. Smaller is better. BIC penalizes extra variables more heavily when n ≥8. Unlike the LR test, they can also compare non-nested models. Model k Deviance AIC BIC Tenure only 2 570.12 574.12 582.54 Tenure + calls + annual 4 520.08 528.08 544.94 Tenure + charge + calls + annual 5 472.76 482.76 503.84 + age 6 471.88 483.88 509.17 Both criteria select the four-predictor model: adding age lowers the deviance slightly, but not enough to pay its penalty. 18/31"
+    },
+    {
+      "id": "chunk_185",
+      "source": "Lecture_05.pdf",
+      "page": 19,
+      "text": "Diagnostics: Residuals for a Binary Outcome Raw residuals yi −bπi have unequal variances, so we standardize them. ▶Pearson residual: ri = yi −bπi p bπi(1 −bπi), X2 = X i r2 i (Pearson χ2 statistic). ▶Deviance residual: di = sign(yi −bπi) q −2 \u0002yi log bπi + (1 −yi) log(1 −bπi) \u0003, X i d2 i = D. Large |ri| or |di| flag surprising customers. In our data, the largest Pearson residual is 11.0: a loyal annual customer with a predicted churn probability of 0.008 who left anyway. Worth a closer look, but one surprise in 500 customers is not evidence that the model is wrong. 19/31"
+    },
+    {
+      "id": "chunk_186",
+      "source": "Lecture_05.pdf",
+      "page": 20,
+      "text": "From Probabilities to Decisions: the Threshold To decide whom to target, flag customers with bπi ≥c. The threshold c is a business choice. Threshold c = 0.5 Pred. 0 Pred. 1 Stayed 295 42 Churned 78 85 Catches 52% of churners; 67% of flagged customers churn. Threshold c = 0.3 Pred. 0 Pred. 1 Stayed 238 99 Churned 34 129 Catches 79% of churners; 57% of flagged customers churn. If losing a customer costs much more than a retention offer, a lower threshold is worth its extra false alarms, even though overall accuracy drops from 76.0% to 73.4%. 20/31"
+    },
+    {
+      "id": "chunk_187",
+      "source": "Lecture_05.pdf",
+      "page": 21,
+      "text": "Lecture 05: What You Should Remember 1. For a binary outcome, model the probability π = P(Y = 1 | x), not Y itself. 2. Logistic regression: logit(π) = x⊤β; it is a GLM with a Bernoulli distribution and logit link. 3. eβj is an odds ratio; effects on probabilities depend on the starting point. 4. Estimate by maximum likelihood, computed by IRLS; use Wald z tests and intervals. 5. Deviance replaces SSE; compare nested models with the likelihood ratio test, and any models with AIC or BIC. 6. Choosing a classification threshold is a business decision about the costs of errors. 21/31"
+    },
+    {
+      "id": "chunk_188",
+      "source": "Lecture_05.pdf",
+      "page": 22,
+      "text": "Python Lab Tutorial Lecture 05: Logistic Regression"
+    },
+    {
+      "id": "chunk_189",
+      "source": "Lecture_05.pdf",
+      "page": 23,
+      "text": "Lab 1: Simulate the Customer Base We simulate data from a known model, so we can check whether the estimation recovers it. import numpy as np import pandas as pd import matplotlib.pyplot as plt import statsmodels.formula.api as smf from scipy import stats rng = np.random.default_rng(2026) n = 500 tenure = rng.integers(1, 73, n) # months as a customer charge = np.round(rng.uniform(1.5, 6.0, n), 2) # hundreds of MAD per month calls = rng.poisson(1.5, n) # support calls last quarter annual = rng.binomial(1, 0.4, n) # 1 = annual contract age = rng.integers(20, 71, n) # customer age in years eta = -1.5 - 0.05*tenure + 0.5*charge + 0.45*calls - 1.2*annual churn = rng.binomial(1, 1 / (1 + np.exp(-eta))) df = pd.DataFrame({\"churn\": churn, \"tenure\": tenure, \"charge\": charge, \"calls\": calls, \"annual\": annual, \"age\": age}) print(df.head()) 23/31"
+    },
+    {
+      "id": "chunk_190",
+      "source": "Lecture_05.pdf",
+      "page": 24,
+      "text": "Lab 2: Explore Before Modeling print(\"Churn rate:\", round(df[\"churn\"].mean(), 3)) print(df.groupby(\"annual\")[\"churn\"].mean().round(3)) print(df.groupby(\"calls\")[\"churn\"].agg([\"mean\", \"count\"]).round(3)) df.boxplot(column=\"tenure\", by=\"churn\") plt.show() Questions: ▶Which groups of customers churn most often? ▶Does age appear in the true model of Lab 1? What do you expect its estimated effect to be? ▶Why are the churn rates for 5 or more calls unreliable? 24/31"
+    },
+    {
+      "id": "chunk_191",
+      "source": "Lecture_05.pdf",
+      "page": 25,
+      "text": "Lab 3: Maximum Likelihood by Hand with IRLS X = np.column_stack([np.ones(n), df[[\"tenure\", \"charge\", \"calls\", \"annual\"]]]) y = df[\"churn\"].to_numpy() beta = np.zeros(X.shape[1]) # starting values for k in range(25): pi = 1 / (1 + np.exp(-X @ beta)) # fitted probabilities w = pi * (1 - pi) # diagonal of W z = X @ beta + (y - pi) / w # working response beta_new = np.linalg.solve(X.T @ (w[:, None] * X), X.T @ (w * z)) if np.max(np.abs(beta_new - beta)) < 1e-8: break beta = beta_new print(\"Iterations:\", k + 1, \" beta:\", beta_new.round(3)) Expected result: 6 iterations, bβ = (−2.058, −0.048, 0.623, 0.524, −1.092). Compare with the true values (−1.5, −0.05, 0.5, 0.45, −1.2). 25/31"
+    },
+    {
+      "id": "chunk_192",
+      "source": "Lecture_05.pdf",
+      "page": 26,
+      "text": "Lab 4: Fit the Model and Compute Odds Ratios model = smf.logit(\"churn ~ tenure + charge + calls + annual\", data=df).fit() print(model.summary()) ci = model.conf_int() odds_ratios = pd.DataFrame({\"OR\": np.exp(model.params), \"lower\": np.exp(ci[0]), \"upper\": np.exp(ci[1])}) print(odds_ratios.round(3)) OR lower upper Intercept 0.128 0.053 0.307 tenure 0.953 0.941 0.965 charge 1.864 1.540 2.256 calls 1.688 1.408 2.024 annual 0.336 0.207 0.543 Check: Do the coefficients match your IRLS computation? Interpret each odds ratio in business terms. 26/31"
+    },
+    {
+      "id": "chunk_193",
+      "source": "Lecture_05.pdf",
+      "page": 27,
+      "text": "Lab 5: Likelihood Ratio Test and Information Criteria with_age = smf.logit(\"churn ~ tenure + charge + calls + annual + age\", data=df).fit(disp=0) lr = 2 * (with_age.llf - model.llf) # deviance difference print(\"LR statistic:\", round(lr, 3), \" p-value:\", round(stats.chi2.sf(lr, df=1), 3)) for name, m in [(\"without age\", model), (\"with age\", with_age)]: print(name, \" AIC =\", round(m.aic, 2), \" BIC =\", round(m.bic, 2)) LR statistic: 0.882 p-value: 0.348 without age AIC = 482.76 BIC = 503.84 with age AIC = 483.88 BIC = 509.17 Do the three criteria agree? Which model would you keep, and why? 27/31"
+    },
+    {
+      "id": "chunk_194",
+      "source": "Lecture_05.pdf",
+      "page": 28,
+      "text": "Lab 6: Predict Churn Probabilities for Two Customers profiles = pd.DataFrame({\"tenure\": [6, 48], \"charge\": [5.0, 3.0], \"calls\": [4, 0], \"annual\": [0, 1]}) pred = model.get_prediction(profiles) print(pred.summary_frame().round(3)) predicted se ci_lower ci_upper 0 0.946 0.019 0.895 0.973 1 0.027 0.009 0.014 0.051 ▶Verify the first probability by hand from the coefficients. ▶By how much does customer A’s predicted probability fall with an annual contract? 28/31"
+    },
+    {
+      "id": "chunk_195",
+      "source": "Lecture_05.pdf",
+      "page": 29,
+      "text": "Lab 7: Residuals and Classification df[\"p_hat\"] = model.predict(df) df[\"pearson\"] = model.resid_pearson df[\"deviance\"] = model.resid_dev print(df.sort_values(\"pearson\", ascending=False).head(3).round(3)) for threshold in [0.5, 0.3]: df[\"pred\"] = (df[\"p_hat\"] >= threshold).astype(int) print(f\"Threshold {threshold}\") print(pd.crosstab(df[\"churn\"], df[\"pred\"], rownames=[\"actual\"], colnames=[\"predicted\"])) ▶Describe the three most surprising customers. Why are their residuals so large? ▶For each threshold, compute the share of churners caught and the share of flagged customers who churn. 29/31"
+    },
+    {
+      "id": "chunk_196",
+      "source": "Lecture_05.pdf",
+      "page": 30,
+      "text": "Lab 8: The Business Interpretation Submit a concise written answer to the following: 1. Explain the effect of an annual contract on churn, using the odds ratio and its confidence interval. 2. Which customer characteristics are associated with higher churn risk? 3. Should age be included in the model? Justify with the LR test and AIC/BIC. 4. A retention offer costs 200 MAD, and a lost customer costs 2,000 MAD in future revenue. Which threshold would you recommend, 0.5 or 0.3? Show your reasoning. 5. Can management conclude that reducing support calls will cause lower churn? 30/31"
+    },
+    {
+      "id": "chunk_197",
+      "source": "Lecture_05.pdf",
+      "page": 31,
+      "text": "Optional Practice Before Lecture 6 1. Rerun Lab 1 with n = 100. How do the standard errors and the IRLS estimates change? 2. Fit churn ~ tenure + charge + calls * annual. Is the effect of support calls different for annual customers? 3. Plot the predicted churn probability against tenure for month-to-month and annual customers, holding charge and calls at their means. 4. Fit a linear regression of churn on the same predictors. How many fitted values fall outside [0, 1]? 31/31"
+    },
+    {
+      "id": "chunk_198",
+      "source": "Lecture_06.pdf",
+      "page": 1,
+      "text": "MBAT 3: Predictive Analytics & Machine Learning – Statistical Foundations Lecture 06 Model Selection and Regularization"
+    },
+    {
+      "id": "chunk_199",
+      "source": "Lecture_06.pdf",
+      "page": 2,
+      "text": "Where Are We in the Course? ▶Lectures 4–5: We fitted models with a given set of predictors. ▶Lecture 6: In practice we have many candidate predictors. Which ones belong in the model? Today’s outline 1. Why model selection matters: the bias–variance tradeoff. 2. Criteria to compare models: adjusted R2, Mallows’ Cp, AIC and BIC. 3. Searching for a model: best subset, forward, backward and stepwise selection. 4. Multicollinearity: symptoms, VIF, condition number and principal components. 5. Regularization: ridge regression and the lasso. 2/33"
+    },
+    {
+      "id": "chunk_200",
+      "source": "Lecture_06.pdf",
+      "page": 3,
+      "text": "Our Running Business Question A retail chain wants to forecast the monthly sales of a new store before choosing its location. It has data on n = 50 existing stores and eight candidate predictors: Variable Description Mean sales (Y ) Monthly sales, thousands of MAD 315.4 size Floor area, hundreds of m2 19.2 staff Number of employees 22.7 parking Parking spaces 119.2 population Residents within 5 km, thousands 73.1 households Households within 5 km, thousands 23.2 income Average household income, thousand MAD/month 11.1 competitors Competing stores within 5 km 3.1 age Years since the store opened 13.1 3/33"
+    },
+    {
+      "id": "chunk_201",
+      "source": "Lecture_06.pdf",
+      "page": 4,
+      "text": "A Puzzle: the Model with All Eight Predictors coef std err t P>|t| [0.025 0.975] ------------------------------------------------------------------------------- Intercept 7.0788 18.404 0.385 0.702 -30.089 44.246 size 10.7488 1.689 6.365 0.000 7.338 14.159 staff -0.3216 1.335 -0.241 0.811 -3.017 2.374 parking 0.0484 0.055 0.887 0.380 -0.062 0.159 population 0.9501 1.161 0.819 0.418 -1.394 3.294 households -0.5765 3.790 -0.152 0.880 -8.230 7.077 income 6.5420 0.970 6.744 0.000 4.583 8.501 competitors -7.4509 1.365 -5.460 0.000 -10.207 -4.695 age -0.1703 0.454 -0.375 0.710 -1.087 0.747 R-squared: 0.942 Adj. R-squared: 0.931 F-statistic: 83.20 (p < 0.001) ▶The model fits very well (R2 = 0.942), yet population is not significant (p = 0.42). ▶households and staff have negative coefficients: more households or more staff, fewer sales? ▶Five of the eight predictors look useless. Should we drop all of them? Some of them? 4/33"
+    },
+    {
+      "id": "chunk_202",
+      "source": "Lecture_06.pdf",
+      "page": 5,
+      "text": "Why Model Selection? With p candidate predictors there are 2p possible models: 28 = 256 here, and over a million for p = 20. Goals ▶Prediction: accurate forecasts for new stores, not just a good fit to the existing ones. ▶Interpretation: a small model that managers can understand and act on. ▶Cost: every predictor must be collected for each future location. A word of caution ▶There is no procedure that is guaranteed to find “the best model”. ▶Different criteria can select different models; judgment and business knowledge remain essential. 5/33"
+    },
+    {
+      "id": "chunk_203",
+      "source": "Lecture_06.pdf",
+      "page": 6,
+      "text": "The Bias–Variance Tradeoff ▶Too few predictors: the model misses real effects, so its estimates are biased. ▶Too many predictors: every extra coefficient is estimated with noise, so predictions have high variance. The mean squared error of an estimator bβ combines both: MSE( bβ) = E \u0002∥bβ −β∥2\u0003 = E[ bβ] −β 2 | {z } ∥Bias(bβ)∥2 + tr Var( bβ) | {z } total variance . A slightly biased estimator can have a smaller MSE than an unbiased one. OLS is unbiased (Lecture 4), but not necessarily the most accurate. 6/33"
+    },
+    {
+      "id": "chunk_204",
+      "source": "Lecture_06.pdf",
+      "page": 7,
+      "text": "A Simple Example of Shrinkage Let Y ∼N(µ, σ2) and consider bµ = αY , with 0 ≤α ≤1. ▶Bias: E[bµ] −µ = (α −1)µ. ▶Variance: α2σ2. ▶MSE(α) = (1 −α)2µ2 + α2σ2. Minimizing over α: α∗= µ2 µ2 + σ2 < 1. Shrinking the unbiased estimate Y towards 0 lowers the MSE. Ridge regression applies this idea to bβ. 0 0.2 0.4 0.6 0.8 1 0 0.5 1 Shrinkage factor α µ = 1, σ2 = 1 Bias2 Variance MSE 7/33"
+    },
+    {
+      "id": "chunk_205",
+      "source": "Lecture_06.pdf",
+      "page": 8,
+      "text": "Criteria to Compare Models Let a candidate model have k coefficients (its predictors plus the intercept) and residual sum of squares SSEk. ▶R2: not suitable. It always increases with model size, so it always picks the largest model. ▶Adjusted R2: R2 a = 1 −SSEk/(n −k) SST/(n −1) . Larger is better. ▶Mallows’ Cp: with bσ2 estimated from the full model, Cp = SSEk bσ2 −n + 2k. Smaller is better; a model with little bias has Cp ≈k. Think of it as lack of fit + complexity penalty. Its drawback: it needs a good estimate of σ2. 8/33"
+    },
+    {
+      "id": "chunk_206",
+      "source": "Lecture_06.pdf",
+      "page": 9,
+      "text": "AIC and BIC For any model M fitted by maximum likelihood (Lecture 5), AIC = −2 log L(M) + 2k, BIC = −2 log L(M) + k log n. In linear regression, the Gaussian log-likelihood is log L(β, σ2) = −n 2 log(2πσ2) − 1 2σ2 ∥Y −Xβ∥2. Maximizing gives bσ2 = SSEk/n and log L = −n 2 log(SSEk/n) + const, so AIC = n log(SSEk/n) + 2k + const, BIC = n log(SSEk/n) + k log n + const. Smaller is better. BIC’s penalty is larger whenever n ≥8, so BIC tends to choose smaller models. (Software such as statsmodels includes the constant; only differences between models matter.) 9/33"
+    },
+    {
+      "id": "chunk_207",
+      "source": "Lecture_06.pdf",
+      "page": 10,
+      "text": "Best Subset Selection Fit all 28 = 256 models and keep the best one of each size (smallest SSE): p Variables in the best model of that size R2 a Cp BIC 1 size 0.717 149.99 514.15 2 + population 0.828 72.81 492.18 3 + income 0.885 34.48 474.92 4 + competitors 0.935 1.96 448.81 5 + parking 0.935 3.26 451.88 6 + age 0.934 5.09 455.59 7 + staff 0.932 7.02 459.42 8 + households 0.931 9.00 463.31 All three criteria select the same model: size, population, income, competitors. A complete search is feasible only when p is moderate (say p ≤30). 10/33"
+    },
+    {
+      "id": "chunk_208",
+      "source": "Lecture_06.pdf",
+      "page": 11,
+      "text": "Best Subset Selection: the Criteria Plotted 1 2 3 4 5 6 7 8 Number of predictors 0.75 0.80 0.85 0.90 Adjusted R2 1 2 3 4 5 6 7 8 Number of predictors 0 50 100 150 Cp = k Mallows' Cp 1 2 3 4 5 6 7 8 Number of predictors 460 480 500 BIC ▶Adjusted R2 is flat after four predictors: the extra variables add almost nothing. ▶Cp drops to the reference line Cp = k at four predictors and stays close to it. ▶BIC has a clear minimum at four predictors and rises steadily afterwards. 11/33"
+    },
+    {
+      "id": "chunk_209",
+      "source": "Lecture_06.pdf",
+      "page": 12,
+      "text": "Stepwise Search Methods When 2p is too large, add or remove one variable at a time. ▶Forward selection: start with the intercept only; at each step add the variable that improves the criterion most; stop when no addition helps. ▶Backward elimination: start with all predictors; at each step remove the variable whose removal improves the criterion most; stop when no removal helps. ▶Stepwise: forward selection, but at each step a variable already in the model may also be removed. The criterion is usually AIC or BIC (older practice used t-test p-values). Caution: stepwise methods examine only a few of the 2p models and can miss the best one. The p-values of the final model are too optimistic, because the same data chose the model. 12/33"
+    },
+    {
+      "id": "chunk_210",
+      "source": "Lecture_06.pdf",
+      "page": 13,
+      "text": "Backward Elimination by AIC in Our Example drop households AIC 446.10 -> 444.13 drop staff AIC 444.13 -> 442.20 drop age AIC 442.20 -> 440.41 drop parking AIC 440.41 -> 439.25 Selected: [’size ’, ’population ’, ’income ’, ’competitors ’] coef std err t P>|t| [0.025 0.975] ------------------------------------------------------------------------------- Intercept 11.2162 15.709 0.714 0.479 -20.424 42.856 size 10.3259 0.409 25.234 0.000 9.502 11.150 population 0.7685 0.090 8.536 0.000 0.587 0.950 income 6.5512 0.912 7.186 0.000 4.715 8.387 competitors -7.4398 1.223 -6.085 0.000 -9.902 -4.977 ▶Removing competitors would raise the AIC to 467.27, so the search stops. ▶The standard error of population falls from 1.161 to 0.090, and it becomes highly significant. 13/33"
+    },
+    {
+      "id": "chunk_211",
+      "source": "Lecture_06.pdf",
+      "page": 14,
+      "text": "Multicollinearity Multicollinearity: some predictors are so strongly related to each other that their separate effects cannot be distinguished. ▶In our data, corr(population, households) ≈1: households are roughly population divided by 3.2. ▶Similarly, larger stores employ more staff: corr(size, staff) = 0.97. Symptoms ▶Large standard errors and non-significant t-tests, despite a high R2 and a significant F-test. ▶Coefficients with implausible signs (here, households and staff). ▶Estimates that change a lot when a variable or a few observations are added or removed. Predictions within the range of the data can still be fine; it is the interpretation of individual coefficients that suffers. 14/33"
+    },
+    {
+      "id": "chunk_212",
+      "source": "Lecture_06.pdf",
+      "page": 15,
+      "text": "Detecting Multicollinearity Variance inflation factor: regress xj on the other predictors and get R2 j; VIFj = 1 1 −R2 j . It is the factor by which Var(bβj) is inflated by correlation with the other predictors. Rule of thumb: VIFj > 10 signals a problem. Condition number of the correlation matrix, with eigenvalues λ1 ≥· · · ≥λp: κ = q λ1/λp. A value above about 15 indicates strong collinearity. Here κ = 26.7. Predictor VIF size 16.4 staff 16.7 parking 1.0 population 157.8 households 157.7 income 1.1 competitors 1.2 age 1.2 15/33"
+    },
+    {
+      "id": "chunk_213",
+      "source": "Lecture_06.pdf",
+      "page": 16,
+      "text": "A Principal Components View Let ˜X be the standardized predictors. There is an orthogonal matrix V (V ⊤V = I) with V ⊤( ˜X⊤˜X)V = Λ = diag(λ1, . . . , λp), λ1 ≥· · · ≥λp ≥0. The model can be rewritten as Y = ˜XV V ⊤β + ε = Cα + ε, with C = ˜XV and α = V ⊤β. ▶The columns Cj = P i vij ˜Xi are uncorrelated: the principal components of the predictors. ▶∥Cj∥2 = λj, so a near-zero eigenvalue means Cj ≈0: an approximate linear relation among the predictors. Our example (correlation matrix): the smallest eigenvalue is λ8 = 0.0032, with eigenvector weights −0.707 on population and +0.707 on households (all others ≈0). Hence C8 ≈−0.707 ˜Xpopulation + 0.707 ˜Xhouseholds ≈0 =⇒ ˜Xpopulation ≈˜Xhouseholds. The next smallest, λ7 = 0.031, reveals the same pattern for size and staff. 16/33"
+    },
+    {
+      "id": "chunk_214",
+      "source": "Lecture_06.pdf",
+      "page": 17,
+      "text": "Regularization: Penalized Least Squares Instead of choosing variables, keep them all but shrink the coefficients: bβ(λ) = arg min β n X i=1 (yi −x⊤ i β)2 + λ pen(β), λ ≥0. ▶Ridge (L2 penalty): pen(β) = Pp j=1 β2 j , equivalent to least squares subject to P j β2 j ≤s. ▶Lasso (L1 penalty): pen(β) = Pp j=1 |βj|, equivalent to least squares subject to P j |βj| ≤s. ▶λ = 0 gives OLS; a larger λ shrinks the coefficients more towards 0. ▶The lasso performs shrinkage and variable selection; ridge only shrinks. In practice: standardize the predictors first, so the penalty treats all variables equally, and do not penalize the intercept. 17/33"
+    },
+    {
+      "id": "chunk_215",
+      "source": "Lecture_06.pdf",
+      "page": 18,
+      "text": "Ridge Regression With standardized predictors and centered Y , the ridge estimator has a closed form: bβridge = (X⊤X + λI)−1X⊤Y. ▶It is biased: E[ bβridge] = β −λ(X⊤X + λI)−1β. ▶Its variance is smaller than that of OLS: Var( bβridge) = σ2(X⊤X + λI)−1X⊤X(X⊤X + λI)−1. ▶With d1, . . . , dp the eigenvalues of X⊤X, MSE( bβridge) = σ2 p X j=1 dj (dj + λ)2 + λ2β⊤(X⊤X + λI)−2β. ▶There is always some λ > 0 with MSE(bβridge) < MSE(bβOLS); for instance any λ < 2σ2/β⊤β. Small eigenvalues dj (collinearity) make OLS variance explode; adding λ keeps it under control. 18/33"
+    },
+    {
+      "id": "chunk_216",
+      "source": "Lecture_06.pdf",
+      "page": 19,
+      "text": "Choosing λ: Effective Degrees of Freedom and GCV Ridge fitted values are linear in Y : bY = HλY with Hλ = X(X⊤X + λI)−1X⊤. ▶Effective degrees of freedom: df(λ) = tr(Hλ) = P j dj/(dj + λ), from p at λ = 0 down to 0. ▶Leave-one-out cross-validation needs only one fit: CV(λ) = 1 n n X i=1 \u0000yi −by(i)(λ) \u00012 = 1 n n X i=1 yi −byi(λ) 1 −Hλ,ii !2 . ▶Generalized cross-validation replaces each Hλ,ii by their average df(λ)/n: GCV(λ) = 1 n n X i=1 \u0012 yi −byi(λ) 1 −df(λ)/n \u00132 . Choose the λ that minimizes CV or GCV. In our example, λGCV = 0.37, with df = 7.07. 19/33"
+    },
+    {
+      "id": "chunk_217",
+      "source": "Lecture_06.pdf",
+      "page": 20,
+      "text": "Ridge in Our Example 10−2 10−1 100 101 102 103 Ridge penalty λ (log scale) −20 0 20 40 60 Standardized coefficient λGCV size staff parking population households income competitors age 10−2 10−1 100 101 Ridge penalty λ (log scale) 400 500 600 700 800 900 GCV(λ) ▶Ridge trace (left): all coefficients shrink to 0 as λ →∞. The collinear pairs share their effect, so households and staff turn positive. ▶GCV (right): flat for small λ, minimum at λ = 0.37, then a sharp rise once the penalty shrinks the real effects. 20/33"
+    },
+    {
+      "id": "chunk_218",
+      "source": "Lecture_06.pdf",
+      "page": 21,
+      "text": "The Lasso 10−1 100 101 Lasso penalty α (log scale, decreasing →) −20 0 20 40 60 Standardized coefficient αCV size staff parking population households income competitors age ▶The L1 penalty sets some coefficients exactly to zero: the lasso selects variables. ▶No closed form: the path is computed numerically. ▶The penalty is chosen by 5-fold cross-validation: αCV = 0.76, which drops staff and households. ▶households enters first, then gives way to population: with collinear predictors, the lasso’s choice can be arbitrary. scikit-learn scales the lasso objective as 1 2n∥Y −Xβ∥2 + α P j |βj|. 21/33"
+    },
+    {
+      "id": "chunk_219",
+      "source": "Lecture_06.pdf",
+      "page": 22,
+      "text": "Comparing the Approaches Standardized coefficients Predictor OLS Ridge Lasso size 70.52 63.46 66.82 staff −2.69 4.06 0 parking 2.46 2.29 1.40 population 28.09 16.83 22.08 households −5.22 6.04 0 income 19.27 19.13 18.35 competitors −16.20 −15.78 −15.34 age −1.12 −1.23 −0.40 5-fold cross-validated RMSE Model CV RMSE OLS, all 8 predictors 21.90 OLS, 4 selected 20.19 Ridge (λGCV) 22.03 Lasso (αCV) 21.26 Here only a few predictors truly matter, so selection and the lasso do best. Ridge shines when many predictors each have a small effect. 22/33"
+    },
+    {
+      "id": "chunk_220",
+      "source": "Lecture_06.pdf",
+      "page": 23,
+      "text": "Lecture 06: What You Should Remember 1. More predictors lower bias but raise variance: select models for prediction, not for in-sample fit. 2. Never compare models with R2; use adjusted R2, Cp, AIC or BIC (BIC prefers smaller models). 3. Best subset search is exhaustive; forward, backward and stepwise search are cheaper approximations. 4. Detect multicollinearity with VIFs, the condition number and small eigenvalues. 5. Ridge shrinks all coefficients and stabilizes collinear ones; the lasso also sets some to zero. 6. Choose tuning parameters with cross-validation or GCV, and compare final models on out-of-sample error. 23/33"
+    },
+    {
+      "id": "chunk_221",
+      "source": "Lecture_06.pdf",
+      "page": 24,
+      "text": "Python Lab Tutorial Lecture 06: Model Selection and Regularization"
+    },
+    {
+      "id": "chunk_222",
+      "source": "Lecture_06.pdf",
+      "page": 25,
+      "text": "Lab 1: Simulate the Store Data import itertools import numpy as np import pandas as pd import statsmodels.api as sm import statsmodels.formula.api as smf from statsmodels.stats.outliers_influence import variance_inflation_factor rng = np.random.default_rng(6) n = 50 size = np.round(rng.uniform(8, 30, n), 1) # hundreds of m2 staff = np.round(1.2 * size + rng.normal(0, 2.5, n)) # employees parking = rng.integers(20, 200, n) # parking spaces population = np.round(rng.uniform(20, 120, n), 1) # thousands, 5 km households = np.round(population / 3.2 + rng.normal(0, 0.8, n), 1) income = np.round(rng.uniform(6, 16, n), 1) # thousand MAD/month competitors = rng.integers(0, 8, n) # within 5 km age = rng.integers(1, 25, n) # years open sales = np.round(40 + 9*size + 0.8*population + 6*income - 7*competitors + rng.normal(0, 18, n), 1) df = pd.DataFrame({\"sales\": sales, \"size\": size, \"staff\": staff, \"parking\": parking, \"population\": population, \"households\": households, \"income\": income, \"competitors\": competitors, \"age\": age}) predictors = list(df.columns.drop(\"sales\")) 25/33"
+    },
+    {
+      "id": "chunk_223",
+      "source": "Lecture_06.pdf",
+      "page": 26,
+      "text": "Lab 2: Full Model and Multicollinearity Diagnostics full = smf.ols(\"sales ~ \" + \" + \".join(predictors), data=df).fit() print(full.summary()) X = sm.add_constant(df[predictors]) vif = pd.Series([variance_inflation_factor(X.values, j) for j in range(1, X.shape[1])], index=predictors) print(vif.round(1)) eigval, eigvec = np.linalg.eigh(df[predictors].corr()) print(\"Eigenvalues:\", eigval.round(4)) print(\"Condition number:\", round(np.sqrt(eigval.max() / eigval.min()), 1)) print(pd.Series(eigvec[:, 0], index=predictors).round(3)) Questions: ▶Which variables in Lab 1 truly affect sales? Which ones does the full model find significant? ▶eigh sorts eigenvalues in increasing order: what does the first eigenvector reveal? 26/33"
+    },
+    {
+      "id": "chunk_224",
+      "source": "Lecture_06.pdf",
+      "page": 27,
+      "text": "Lab 3: Best Subset Selection sigma2_full = full.scale rows = [] for k in range(1, len(predictors) + 1): for subset in itertools.combinations(predictors, k): m = smf.ols(\"sales ~ \" + \" + \".join(subset), data=df).fit() rows.append({\"p\": k, \"vars\": \", \".join(subset), \"adj_r2\": m.rsquared_adj, \"bic\": m.bic, \"cp\": m.ssr / sigma2_full - n + 2 * (k + 1)}) res = pd.DataFrame(rows) best = res.loc[res.groupby(\"p\")[\"cp\"].idxmin()] print(best.round(2).to_string(index=False)) ▶How many models were fitted? Plot adj_r2, cp and bic against p. ▶Within a given size, why do all three criteria rank the models in the same order? 27/33"
+    },
+    {
+      "id": "chunk_225",
+      "source": "Lecture_06.pdf",
+      "page": 28,
+      "text": "Lab 4: Backward Elimination by AIC def backward_aic(data, response, candidates): current = list(candidates) while len(current) > 1: aic_now = smf.ols(f\"{response} ~ \" + \" + \".join(current), data=data).fit().aic drops = {v: smf.ols(f\"{response} ~ \" + \" + \".join(c for c in current if c != v), data=data).fit().aic for v in current} worst = min(drops, key=drops.get) if drops[worst] >= aic_now: break print(f\"drop {worst:12s} AIC {aic_now:.2f} -> {drops[worst]:.2f}\") current.remove(worst) return current selected = backward_aic(df, \"sales\", predictors) print(\"Selected:\", selected) ▶Modify the function to use BIC (.bic). Does the selected model change? ▶Write a forward_aic function that starts from the intercept-only model \"sales ~ 1\". 28/33"
+    },
+    {
+      "id": "chunk_226",
+      "source": "Lecture_06.pdf",
+      "page": 29,
+      "text": "Lab 5: Ridge Regression by Hand, with GCV Z = (df[predictors] - df[predictors].mean()) / df[predictors].std(ddof=0) Z = Z.to_numpy() yc = (df[\"sales\"] - df[\"sales\"].mean()).to_numpy() d = np.linalg.eigvalsh(Z.T @ Z) lambdas = np.logspace(-2, 3, 501) gcv, coefs = [], [] for lam in lambdas: b = np.linalg.solve(Z.T @ Z + lam * np.eye(Z.shape[1]), Z.T @ yc) df_lam = np.sum(d / (d + lam)) # effective degrees of freedom resid = yc - Z @ b gcv.append(np.mean((resid / (1 - df_lam / n)) ** 2)) coefs.append(b) best_lam = lambdas[np.argmin(gcv)] print(\"lambda (GCV):\", round(best_lam, 3)) print(pd.Series(coefs[np.argmin(gcv)], index=predictors).round(2)) Expected: λGCV = 0.372. Plot the ridge trace (coefs against lambdas, log scale). 29/33"
+    },
+    {
+      "id": "chunk_227",
+      "source": "Lecture_06.pdf",
+      "page": 30,
+      "text": "Lab 6: The Lasso with Cross-Validation from sklearn.linear_model import LassoCV from sklearn.preprocessing import StandardScaler Zs = StandardScaler().fit_transform(df[predictors]) lasso = LassoCV(cv=5).fit(Zs, df[\"sales\"]) print(\"alpha (CV):\", round(lasso.alpha_, 3)) print(pd.Series(lasso.coef_, index=predictors).round(2)) alpha (CV): 0.761 size 66.82 staff 0.00 parking 1.40 population 22.08 households 0.00 income 18.35 competitors -15.34 age -0.40 Which variables does the lasso drop? Compare with best subset selection. 30/33"
+    },
+    {
+      "id": "chunk_228",
+      "source": "Lecture_06.pdf",
+      "page": 31,
+      "text": "Lab 7: Compare Models on Out-of-Sample Error from sklearn.linear_model import LinearRegression, Ridge, Lasso from sklearn.model_selection import KFold, cross_val_score from sklearn.pipeline import make_pipeline kf = KFold(n_splits=5, shuffle=True, random_state=1) candidates = { \"OLS, all 8\": (LinearRegression(), predictors), \"OLS, selected\": (LinearRegression(), selected), \"Ridge\": (make_pipeline(StandardScaler(), Ridge(alpha=best_lam)), predictors), \"Lasso\": (make_pipeline(StandardScaler(), Lasso(alpha=lasso.alpha_)), predictors), } for name, (est, cols) in candidates.items(): mse = -cross_val_score(est, df[cols], df[\"sales\"], cv=kf, scoring=\"neg_mean_squared_error\").mean() print(f\"{name:14s} CV RMSE = {np.sqrt(mse):.2f}\") OLS , all 8 CV RMSE = 21.90 OLS , selected CV RMSE = 20.19 Ridge CV RMSE = 22.03 Lasso CV RMSE = 21.26 31/33"
+    },
+    {
+      "id": "chunk_229",
+      "source": "Lecture_06.pdf",
+      "page": 32,
+      "text": "Lab 8: The Business Interpretation Submit a concise written answer to the following: 1. Explain to a manager why population looked useless in the full model but matters in the selected model. 2. Which four variables should the chain collect for a candidate location? Interpret their coefficients. 3. The full model says more staff means lower sales. Is that a sound conclusion? Why not? 4. Which model would you use to forecast a new store’s sales, and why? Use the cross-validation results. 5. A consultant proposes adding 30 more local indicators to the model. What risks do you see, and which method would you use? 32/33"
+    },
+    {
+      "id": "chunk_230",
+      "source": "Lecture_06.pdf",
+      "page": 33,
+      "text": "Optional Practice Before Lecture 7 1. Rerun Lab 1 with n = 25. Do best subset, backward elimination and the lasso still find the true model? 2. Drop households from the data. Recompute the VIFs and the full-model coefficient of population. 3. Add 20 pure-noise predictors (rng.normal(size=n)) and compare backward elimination with the lasso. Why is best subset selection no longer practical? 4. Use RidgeCV from scikit-learn to choose λ by cross-validation. Is it close to λGCV? 33/33"
+    },
+    {
+      "id": "chunk_231",
+      "source": "MBAT3-StatisticalFoundations_Syllabus.pdf",
+      "page": 1,
+      "text": "MBAT MBAT 3: Predictive Analytics & Machine Learning - Statistical Foundations Course topics and main concepts Topic Main Concepts Descriptive Statistics Mean, median, mode, quantiles, percentiles, variance, standard deviation, interquartile range, skewness, outliers; histograms. Random Variables & Probability Distributions Discrete and continuous random variables; probability mass and density functions; expectation and variance; Bernoulli, Binomial, Poisson and Normal distributions; business applications of discrete probability models. Sampling Distributions Sample statistics; sampling variability; sampling distribution of the mean and proportion; standard error; Central Limit Theorem; why sampling distributions support statistical inference. Estimation & Confidence Intervals Point estimation; bias and precision; confidence intervals for means and proportions; margin of error; interpretation of confidence levels; practical versus statistical uncertainty. Hypothesis Testing Null and alternative hypotheses; test statistics; p-values; significance level; one-sample tests; statistical significance versus business significance. Simple Linear Regression Least squares; simple regression; multiple regression; interpretation of coefficients and partial effects; R2 and adjusted"
+    },
+    {
+      "id": "chunk_232",
+      "source": "MBAT3-StatisticalFoundations_Syllabus.pdf",
+      "page": 1,
+      "text": "Testing Null and alternative hypotheses; test statistics; p-values; significance level; one-sample tests; statistical significance versus business significance. Simple Linear Regression Least squares; simple regression; multiple regression; interpretation of coefficients and partial effects; R2 and adjusted R2; confidence intervals and t-tests for coefficients. 1 / 1"
+    },
+    {
+      "id": "chunk_233",
+      "source": "Semester1_Business_Statistics_Syllabus.pdf",
+      "page": 1,
+      "text": "MSc Business Analytics Semester 1 Business Statistics Course topics and main concepts Topic Main Concepts Descriptive Statistics Mean, median, mode, quantiles, percentiles, variance, standard deviation, interquartile range, skewness, outliers; frequency tables; histograms; boxplots; scatterplots; interpretation of distributions in business data. Random Variables & Probability Distributions Discrete and continuous random variables; probability mass and density functions; expectation and variance; Bernoulli, Binomial, Poisson and Normal distributions; business applications of discrete probability models. Sampling Distributions & Central Limit Theorem Sample statistics; sampling variability; sampling distribution of the mean and proportion; standard error; Central Limit Theorem; why sampling distributions support statistical inference. Estimation & Confidence Intervals Point estimation; bias and precision; confidence intervals for means and proportions; margin of error; interpretation of confidence levels; practical versus statistical uncertainty. Hypothesis Testing Null and alternative hypotheses; test statistics; p-values; significance level; Type I and Type II errors; one-sample tests; statistical significance versus business significance. Qualitative Variables"
+    },
+    {
+      "id": "chunk_234",
+      "source": "Semester1_Business_Statistics_Syllabus.pdf",
+      "page": 1,
+      "text": "error; interpretation of confidence levels; practical versus statistical uncertainty. Hypothesis Testing Null and alternative hypotheses; test statistics; p-values; significance level; Type I and Type II errors; one-sample tests; statistical significance versus business significance. Qualitative Variables & Categorical Data Nominal and ordinal variables; contingency tables; conditional proportions; chi-square tests of independence; dummy/indicator variables; reference categories; categorical predictors and introductory interaction effects. Simple Linear Regression Least squares; simple regression; multiple regression; interpretation of coefficients and partial effects; continuous and categorical predictors; R2 and adjusted R2; confidence intervals and t-tests for coefficients; overall F-test. Multiple Regression Modeling Model specification; confounding and omitted-variable bias; interactions; transformations including logarithms; multicollinearity; residual analysis; heteroskedasticity; influential observations; prediction intervals; association versus causality. Generalized Linear Models & Logistic Regression Motivation for generalized linear models; binary outcomes; linear predictor and link function; logistic regression; probabilities, odds and log-odds; interpretation of coefficients and odds ratios; qualitative predictors; predicted probabilities; classification"
+    },
+    {
+      "id": "chunk_235",
+      "source": "Semester1_Business_Statistics_Syllabus.pdf",
+      "page": 1,
+      "text": "Generalized Linear Models & Logistic Regression Motivation for generalized linear models; binary outcomes; linear predictor and link function; logistic regression; probabilities, odds and log-odds; interpretation of coefficients and odds ratios; qualitative predictors; predicted probabilities; classification threshold; confusion matrix; sensitivity, specificity, precision, recall, and introductory ROC-AUC. 1 / 1"
+    },
+    {
+      "id": "chunk_236",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": "Business Statistics Badr Missaoui Probability Primer Contents Probability Distributions 1 1. Bernoulli Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 2. Poisson Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 3. Binomial Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 4. Multinomial Distribution . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "id": "chunk_237",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". . . . . . . . . . . . 4 4. Multinomial Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 5. Hypergeometric Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 6. Negative Binomial Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 7. Continuous Uniform Distribution . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "id": "chunk_238",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". . . . . . 6 7. Continuous Uniform Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 8. Gamma Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 9. Logistic Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 10. Weibull Distribution . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "id": "chunk_239",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". . . . . 9 10. Weibull Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 11. Gumbel Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10 12. Pareto Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 13. Beta Distribution . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "id": "chunk_240",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". . . . . . . . . 12 13. Beta Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 14. Univariate Normal Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 15. Multidimensional Normal Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . 16 16. Lognormal Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+    },
+    {
+      "id": "chunk_241",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". 16 16. Lognormal Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17 17. Laplace Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 18. Chi-Square Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18 19. Noncentral Chi-Square Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 20."
+    },
+    {
+      "id": "chunk_242",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": ". 18 19. Noncentral Chi-Square Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 20. Student’s t Distribution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 PROBABILITY DISTRIBUTIONS Definition (characteristic function). Let X be a real-valued random variable. Its characteristic function ϕX : R →C is defined, for every t ∈R, by ϕX(t) = E [︁ eitX]︁ , i2 = −1. By Euler’s formula, eitX = cos(tX) + i sin(tX), so that ϕX(t) = E[cos(tX)] + iE[sin(tX)]. The characteristic function exists for every random variable, because |eitX| = 1. Discrete case. If X takes values xk with probabilities pk = P(X = xk),"
+    },
+    {
+      "id": "chunk_243",
+      "source": "probability_primer.pdf",
+      "page": 1,
+      "text": "i sin(tX), so that ϕX(t) = E[cos(tX)] + iE[sin(tX)]. The characteristic function exists for every random variable, because |eitX| = 1. Discrete case. If X takes values xk with probabilities pk = P(X = xk), then ϕX(t) = ∑︂ k pkeitxk. 1"
+    },
+    {
+      "id": "chunk_244",
+      "source": "probability_primer.pdf",
+      "page": 2,
+      "text": "Business Statistics Badr Missaoui Continuous case. If X has a probability density fX, then ϕX(t) = ∫︂+∞ −∞ eitxfX(x) dx. More generally, if FX is the cumulative distribution function of X, ϕX(t) = ∫︂ R eitx dFX(x). Fundamental properties: For real constants a, b and any t ∈R, ϕX(0) = 1, |ϕX(t)| ≤1, ϕaX+b(t) = eitbϕX(at). If X and Y are independent random variables, then ϕX+Y (t) = ϕX(t)ϕY (t). Indeed, independence gives E [︁ eit(X+Y )]︁ = E [︁ eitXeitY ]︁ = E [︁ eitX]︁ E [︁ eitY ]︁ . If E[|X|] < ∞, then ϕ′ X(0) = iE[X]. If E[X2] < ∞, then ϕ′′ X(0) = −E[X2], Var(X) = −ϕ′′ X(0) + (︁ ϕ′ X(0) )︁2. The characteristic function uniquely determines the distribution of X. 1. Bernoulli Distribution Definition 1: A Bernoulli (indicator) random variable X is a random variable taking values in {0, 1} such that P"
+    },
+    {
+      "id": "chunk_245",
+      "source": "probability_primer.pdf",
+      "page": 2,
+      "text": "ϕ′ X(0) )︁2. The characteristic function uniquely determines the distribution of X. 1. Bernoulli Distribution Definition 1: A Bernoulli (indicator) random variable X is a random variable taking values in {0, 1} such that P X(1) = p, P X(0) = q (q = 1 −p), p ∈[0, 1]. The distribution of the variable X is denoted by B(1, p) and is called the indicator distribution or the Bernoulli distribution with parameter p. Moments: E(X) = p, Var(X) = pq. Characteristic function: ϕX(t) = q + peit. 2"
+    },
+    {
+      "id": "chunk_246",
+      "source": "probability_primer.pdf",
+      "page": 3,
+      "text": "Business Statistics Badr Missaoui 2. Poisson Distribution Definition 2: X follows a Poisson distribution with parameter λ, denoted by P(λ), if P X(x) = e−λ λx x! , λ ∈R+ \\ {0}, x ∈N. Moments: E(X) = λ, Var(X) = λ. It should be noted that the Poisson distribution is the only discrete distribution, taking values in N, to have its expectation equal to its variance. Characteristic function: ϕX(t) = +∞ ∑︂ x=0 e−λ λx x! eitx, ϕX(t) = eλ(eit−1). Theorem 1: Let X and Y be two independent random variables following Poisson distributions P(λ) and P(µ), respectively. Then the variable X + Y follows a Poisson distribution with parameter λ + µ. The proof follows immediately from the characteristic functions, since ϕX+Y (t) = ϕX(t)ϕY (t). Asymptotic behavior: Theorem 2: Let X be a random variable following a Poisson distribution P(λ). Then the variable X −λ √ λ converges"
+    },
+    {
+      "id": "chunk_247",
+      "source": "probability_primer.pdf",
+      "page": 3,
+      "text": "follows immediately from the characteristic functions, since ϕX+Y (t) = ϕX(t)ϕY (t). Asymptotic behavior: Theorem 2: Let X be a random variable following a Poisson distribution P(λ). Then the variable X −λ √ λ converges in distribution to the standard normal distribution N(0, 1) as λ tends to infinity. Proof: Let Y = X −λ √ λ . ϕY (t) = e−it √ λeλeit/ √ λ−1, ϕY (t) = e−it √ λeλ (︂ it √ λ −t2 2λ +o (︁ 1 λ )︁)︂ , lim λ→+∞ϕY (t) = e−t2/2. Now e−t2/2 is the characteristic function of the standard normal distribution. It is therefore sufficient to apply Paul Lévy’s theorem. X −λ √ λ law −−→N(0, 1) (λ →+∞). 3"
+    },
+    {
+      "id": "chunk_248",
+      "source": "probability_primer.pdf",
+      "page": 4,
+      "text": "Business Statistics Badr Missaoui 3. Binomial Distribution Consider n independent equiprobable draws from a population composed of two types of elements, the first in proportion p and the second in proportion q = 1 −p. Let X be the number of elements of the first type present in the sample of size n thus obtained; X is a random variable taking values in {0, 1, . . . , n}. The distribution of X is called the binomial distribution with parameters n and p, and is denoted by B(n, p). An explicit definition of the distribution B(n, p) is the following: Definition 3: X follows a binomial distribution with parameters n and p if P X(x) = (︃n x )︃ px(1 −p)n−x for x ∈{0, 1, . . . , n}. Moments: E(X) = np, Var(X) = npq. Characteristic function: ϕX(t) = (q + peit)n. Theorem 3: Let X1, ."
+    },
+    {
+      "id": "chunk_249",
+      "source": "probability_primer.pdf",
+      "page": 4,
+      "text": "X(x) = (︃n x )︃ px(1 −p)n−x for x ∈{0, 1, . . . , n}. Moments: E(X) = np, Var(X) = npq. Characteristic function: ϕX(t) = (q + peit)n. Theorem 3: Let X1, . . . , Xn be n independent random variables following the same indicator distribution B(1, p). The variable ∑︁n i=1 Xi follows a binomial distribution B(n, p). Theorem 4: Let X and Y be two independent random variables following B(n, p) and B(m, p), respectively. The variable X + Y follows a binomial distribution B(n + m, p). Asymptotic behavior: (a) Under the assumptions: p is a function of n, lim n→+∞np(n) = λ (λ > 0), we have lim n→+∞P X(x) = e−λ λx x! , x ∈N. Consequently, there is convergence in distribution of the binomial distribution to the Poisson distribution with parameter λ. X law −−→P(λ) (n →+∞). (b) Under the assumption:"
+    },
+    {
+      "id": "chunk_250",
+      "source": "probability_primer.pdf",
+      "page": 4,
+      "text": "n→+∞P X(x) = e−λ λx x! , x ∈N. Consequently, there is convergence in distribution of the binomial distribution to the Poisson distribution with parameter λ. X law −−→P(λ) (n →+∞). (b) Under the assumption: p is fixed, we have X −np √npq law −−→N(0, 1) (n →+∞). This follows from the central limit theorem. 4"
+    },
+    {
+      "id": "chunk_251",
+      "source": "probability_primer.pdf",
+      "page": 5,
+      "text": "Business Statistics Badr Missaoui 4. Multinomial Distribution This is a generalization of the binomial distribution. Consider a population composed of elements of m types, each type in proportion pj, 1 ≤j ≤m, with pj > 0 and ∑︁m j=1 pj = 1. From this population, we draw, equiprobably and independently, a sample of size n, and define the random variable Nj, 1 ≤j ≤m, taking values in {0, 1, . . . , n}, representing the number of elements of type j appearing in the sample. The vector (N1, . . . , Nm) is said to follow a multinomial distribution with parameters n, p1, . . . , pm, denoted by M(n, p1, . . . , pm). More explicitly, we have: Definition 4: The random vector N = (N1, . . . , Nm) follows a multinomial distribution with parameters n, p1, . . . , pm if"
+    },
+    {
+      "id": "chunk_252",
+      "source": "probability_primer.pdf",
+      "page": 5,
+      "text": ". . , pm). More explicitly, we have: Definition 4: The random vector N = (N1, . . . , Nm) follows a multinomial distribution with parameters n, p1, . . . , pm if P N(n1, . . . , nm) = n! n1! · · · nm!pn1 1 · · · pnm m , with pj > 0 (j = 1, . . . , m); m ∑︂ j=1 pj = 1; m ∑︂ j=1 Nj = n, m ∑︂ j=1 nj = n. Clearly, the marginal distribution of Nj is B(n, pj). Moments: Writing qi = 1 −pi, we obtain: E(Nj) = npj, Var(Nj) = npjqj, cov(Nj, Nℓ) = −npjpℓ j̸ = ℓ. Relationship between the multinomial variable and indicator variables: Associate with draw number k the following vector: Xk = ⎛ ⎜ ⎜ ⎜ ⎜ ⎜ ⎜ ⎝ Xk1 ... Xkj ... Xkm ⎞ ⎟ ⎟"
+    },
+    {
+      "id": "chunk_253",
+      "source": "probability_primer.pdf",
+      "page": 5,
+      "text": "ℓ. Relationship between the multinomial variable and indicator variables: Associate with draw number k the following vector: Xk = ⎛ ⎜ ⎜ ⎜ ⎜ ⎜ ⎜ ⎝ Xk1 ... Xkj ... Xkm ⎞ ⎟ ⎟ ⎟ ⎟ ⎟ ⎟ ⎠ , where Xkj = 1 if the element obtained in the kth draw is of type j, and Xkj = 0 otherwise (indicator variable). Then: n ∑︂ k=1 Xk = ⎛ ⎜ ⎜ ⎜ ⎜ ⎜ ⎜ ⎝ ∑︁ k Xk1 ... ∑︁ k Xkj ... ∑︁ k Xkm ⎞ ⎟ ⎟ ⎟ ⎟ ⎟ ⎟ ⎠ = ⎛ ⎜ ⎜ ⎜ ⎜ ⎜ ⎜ ⎝ N1 ... Nj ... Nm ⎞ ⎟ ⎟ ⎟ ⎟ ⎟ ⎟ ⎠ . 5"
+    },
+    {
+      "id": "chunk_254",
+      "source": "probability_primer.pdf",
+      "page": 6,
+      "text": "Business Statistics Badr Missaoui From this, we can deduce the characteristic function of a multinomial distribution. ϕXk(t) = E (︁ eit′Xk)︁ = m ∑︂ j=1 pjeitj (t ∈Rm). It follows that: ϕN(t1, . . . , tm) = ⎛ ⎝ m ∑︂ j=1 pjeitj ⎞ ⎠ n . 5. Hypergeometric Distribution Consider an equiprobable draw without replacement of n elements from a population of size N (n ≤N); we are interested in a given type of element in the population, which we assume is present in proportion p (so Np is an integer). Let X be the number of elements of the type under study present in the sample of size n obtained. The distribution of X is called the hypergeometric distribution with parameters N, n, p, and is denoted by H(N, n, p). An explicit definition of H(N, n, p) is the following: Definition 5: X follows a hypergeometric"
+    },
+    {
+      "id": "chunk_255",
+      "source": "probability_primer.pdf",
+      "page": 6,
+      "text": "of X is called the hypergeometric distribution with parameters N, n, p, and is denoted by H(N, n, p). An explicit definition of H(N, n, p) is the following: Definition 5: X follows a hypergeometric distribution with parameters N, n and p if P X(x) = (︁Np x )︁(︁Nq n−x )︁ (︁N n )︁ for max(0, n −Nq) ≤x ≤min(n, Np), where q = 1 −p. Moments: E(X) = np, Var(X) = N −n N −1 npq. Asymptotic behavior: Theorem 5: Under the assumptions • n and p fixed; • N →+∞, we have lim N→+∞P X(x) = (︃n x )︃ pxqn−x. It follows that X converges in distribution to the binomial distribution B(n, p). 6. Negative Binomial Distribution Consider a population in which a proportion p consists of elements of a given type. We wish to obtain n elements of this type by making a sequence of independent equiprobable"
+    },
+    {
+      "id": "chunk_256",
+      "source": "probability_primer.pdf",
+      "page": 6,
+      "text": "6. Negative Binomial Distribution Consider a population in which a proportion p consists of elements of a given type. We wish to obtain n elements of this type by making a sequence of independent equiprobable draws. Let Y be the random variable denoting the number of draws necessary to obtain the n desired elements. The distribution of X = Y −n is called the negative binomial distribution with parameters n and p, denoted by BN(n, p). More explicitly, we have: 6"
+    },
+    {
+      "id": "chunk_257",
+      "source": "probability_primer.pdf",
+      "page": 7,
+      "text": "Business Statistics Badr Missaoui Definition 6: X follows a negative binomial distribution with parameters n and p if P X(x) = (︃n + x −1 n −1 )︃ pnqx for x ∈N. Moments: E(X) = nq p, Var(X) = n q p2 . Characteristic function: ϕX(t) = (︃ p 1 −qeit )︃n . Remark: In the case n = 1, the distribution of the variable Y denoting the number of draws made until the first element of the desired type is obtained is called the Pascal distribution, or geometric distribution with parameter p. Its explicit definition is P Y (y) = pqy−1 for y ∈N \\ {0}. We have: E(Y ) = 1 p, Var(Y ) = q p2 . Its characteristic function is: ϕY (t) = peit 1 −qeit . 7. Continuous Uniform Distribution Definition 7: X follows a uniform distribution on the interval [a, b], a < b,"
+    },
+    {
+      "id": "chunk_258",
+      "source": "probability_primer.pdf",
+      "page": 7,
+      "text": ") = q p2 . Its characteristic function is: ϕY (t) = peit 1 −qeit . 7. Continuous Uniform Distribution Definition 7: X follows a uniform distribution on the interval [a, b], a < b, if its density is given by: f(x) = 1 b −a1[a,b](x). We write X ∼U[a,b]; 1[a,b](x), or more generally 1A(x), denotes the indicator function of [a, b] (respectively, A), such that 1[a,b](x) = 1 if x ∈[a, b] (respectively, 1A(x) = 1 if x ∈A), and 0 otherwise. Remark: By making the transformation X ↦→(X −a)/(b −a), we are brought back to a uniform distribution on the interval [0, 1]. Moments: 1) U[0,1] E(X) = 1 2, Var(X) = 1 12. 2) U[a,b] E(X) = a + b 2 , Var(X) = (b −a)2 12 . Characteristic function: Let X be defined on [0, 1]. ϕX(t) = eit −1 it . 7"
+    },
+    {
+      "id": "chunk_259",
+      "source": "probability_primer.pdf",
+      "page": 8,
+      "text": "Business Statistics Badr Missaoui 8. Gamma Distribution Definition 8: X follows a gamma distribution with parameters p and θ, denoted by γ(p, θ), if its density is: f(x) = θp Γ(p)e−θxxp−11R+(x), p > 0, θ > 0, where Γ(p) = ∫︂+∞ 0 e−xxp−1 dx. Remarks: If the scale parameter θ is equal to 1, we write γ(p, 1) or γ(p); if θ̸ = 1, the random variable Y = θX follows γ(p). The density of a γ(p) distribution is: f(x) = 1 Γ(p)e−xxp−11R+(x). If p = 1, the gamma distribution γ(1, θ) is called the exponential distribution with parameter θ. Shape of the density of γ(p): 1 1 < p < 2 p = 1 0 < p < 1 x f(x) p = 2 p > 2 x f(x) Properties of Γ(p): Γ(p) = (p −1)Γ(p −1), p > 0, Γ(p) = (p −1)!, p ∈N \\ {0}, Γ"
+    },
+    {
+      "id": "chunk_260",
+      "source": "probability_primer.pdf",
+      "page": 8,
+      "text": "0 < p < 1 x f(x) p = 2 p > 2 x f(x) Properties of Γ(p): Γ(p) = (p −1)Γ(p −1), p > 0, Γ(p) = (p −1)!, p ∈N \\ {0}, Γ (︁1 2 )︁ = √π, Γ(p + 1) ∼ (︂p e )︂p √︁ 2πp (︃ 1 + 1 12p )︃ , (p →+∞). Moments: If X follows γ(p, θ), we have: E(Xr) = Γ(p + r) θrΓ(p) . We deduce: E(X) = p θ, 8"
+    },
+    {
+      "id": "chunk_261",
+      "source": "probability_primer.pdf",
+      "page": 9,
+      "text": "Business Statistics Badr Missaoui Var(X) = p θ2 . Characteristic function: If X ∼γ(p, θ): ϕX(t) = 1 (1 −it/θ)p . Theorem 6: Let X and Y be two independent random variables following γ(p, θ) and γ(q, θ), respectively. Then the random variable X + Y follows a γ(p + q, θ) distribution. Asymptotic behavior: If X ∼γ(p), it can be established that: X −p √p law −−→N(0, 1) (p →+∞). 9. Logistic Distribution Definition 9: X follows a logistic distribution if its density is: f(x) = e−x (1 + e−x)2 , x ∈R. The logistic distribution is frequently defined by its cumulative distribution function: FX(x) = 1 1 + e−x . From this we deduce a simple relationship between the density and the cumulative distribution function: f(x) = FX(x) 1 −FX(x). Moments: E(X) = 0, Var(X) = π2 3 . Remark: The general form of the logistic distribution is"
+    },
+    {
+      "id": "chunk_262",
+      "source": "probability_primer.pdf",
+      "page": 9,
+      "text": "deduce a simple relationship between the density and the cumulative distribution function: f(x) = FX(x) 1 −FX(x). Moments: E(X) = 0, Var(X) = π2 3 . Remark: The general form of the logistic distribution is deduced from the distribution of X by the transformation X ↦→Y = α + βX, where α ∈R is the location parameter and β > 0 is the scale parameter. The density and cumulative distribution function of Y are: fY (y) = e−(y−α)/β β (︁ 1 + e−(y−α)/β)︁2 , FY (y) = 1 1 + e−(y−α)/β . From this we deduce the moments of Y : E(Y ) = α, Var(Y ) = β2π2 3 . 9"
+    },
+    {
+      "id": "chunk_263",
+      "source": "probability_primer.pdf",
+      "page": 10,
+      "text": "Business Statistics Badr Missaoui Shape of the density: α 1 4β y f(y) 10. Weibull Distribution Definition 10: X follows a Weibull distribution with parameters α and θ if its density is given by: f(x) = αθxα−1e−θxα1R+(x), α > 0, θ > 0. Cumulative distribution function: FX(x) = 1 −e−θxα. In the particular case where α = 1, the Weibull distribution is simply the exponential distribution γ(1, θ). We also note that the variable Xα follows the distribution γ(1, θ); the Weibull distribution is therefore deduced from the exponential distribution by the transformation x ↦→x1/α. Moments: E(X) = Γ (︁ 1 + 1 α )︁ θ1/α , Var(X) = Γ (︁ 1 + 2 α )︁ −Γ2 (︁ 1 + 1 α )︁ θ2/α . 11. Gumbel Distribution Definition 11: X follows a Gumbel distribution if its density is: fX(x) = exp(x −ex), x ∈R. Its cumulative distribution function is:"
+    },
+    {
+      "id": "chunk_264",
+      "source": "probability_primer.pdf",
+      "page": 10,
+      "text": ")︁ −Γ2 (︁ 1 + 1 α )︁ θ2/α . 11. Gumbel Distribution Definition 11: X follows a Gumbel distribution if its density is: fX(x) = exp(x −ex), x ∈R. Its cumulative distribution function is: FX(x) = 1 −exp(−ex). Moments: E(X) = −0.57722, 10"
+    },
+    {
+      "id": "chunk_265",
+      "source": "probability_primer.pdf",
+      "page": 11,
+      "text": "Business Statistics Badr Missaoui Var(X) = π2 6 . where 0.57722 is Euler’s constant. Remarks: The distribution of Y = −X is also called a Weibull distribution, which must not be confused with the distribution studied in Section 10. Its density and cumulative distribution function are: fY (y) = exp(−y −e−y), y ∈R, FY (x) = exp(−e−y). Theorem 7: Let X and Y be two independent random variables following the Gumbel distribution. Then the random variable Z = X −Y follows a logistic distribution. Proof: The distribution of the pair (X, Y ) has density: fX,Y (x, y) = exp(x + y −ex −ey). Consider the transformation g : R × R →R × R defined by: (︃X Y )︃ g −→ (︃ U = X Z = X −Y )︃ . The Jacobian J(g−1) of the inverse transformation g−1 is equal to 1. We deduce the density of the"
+    },
+    {
+      "id": "chunk_266",
+      "source": "probability_primer.pdf",
+      "page": 11,
+      "text": "defined by: (︃X Y )︃ g −→ (︃ U = X Z = X −Y )︃ . The Jacobian J(g−1) of the inverse transformation g−1 is equal to 1. We deduce the density of the pair (U, Z): fU,Z(u, z) = exp (︁ 2u −z −eu(1 + e−z) )︁ . To obtain the distribution of Z, it suffices to calculate: ∫︂ fU,Z(u, z) du = e−z ∫︂ eueue−eu(1+e−z) du. Set t = eu(1 + e−z). fZ(z) = e−z (1 + e−z)2 ∫︂ R+ te−t dt. Hence: fZ(z) = e−z (1 + e−z)2 , z ∈R. Remark: The distribution of the difference of two independent random variables following the Weibull distribution, in the sense in which it was defined in the preceding remark, also follows a logistic distribution, since the latter is even: e−z (1 + e−z)2 = ez (1 + ez)2 . 11"
+    },
+    {
+      "id": "chunk_267",
+      "source": "probability_primer.pdf",
+      "page": 12,
+      "text": "Business Statistics Badr Missaoui 12. Pareto Distribution Definition 12: X follows a Pareto distribution if its density is given by: f(x) = α −1 θ (︃θ x )︃α 1[θ,+∞[(x), α > 1, θ > 0. Moments: E(X) = α −1 α −2 θ (α > 2), Var(X) = α −1 (α −3)(α −2)2 θ2 (α > 3). 13. Beta Distribution Let X and Y be two independent random variables following γ(p) and γ(q), respectively, with p > 0, q > 0. We shall seek the distribution of the variable Z = X/Y . The joint distribution of the pair (X, Y ) has density: f(X,Y )(x, y) = 1 Γ(p)Γ(q)e−(x+y)xp−1yq−11R+×R+(x, y). Let the transformation g : R+ × R+ →R+ × R+ be defined by: (︃X Y )︃ g −→ ⎛ ⎝ U = X Z = X Y ⎞ ⎠. The Jacobian J(g−1) of the transformation g−1 is u/z2;"
+    },
+    {
+      "id": "chunk_268",
+      "source": "probability_primer.pdf",
+      "page": 12,
+      "text": ": R+ × R+ →R+ × R+ be defined by: (︃X Y )︃ g −→ ⎛ ⎝ U = X Z = X Y ⎞ ⎠. The Jacobian J(g−1) of the transformation g−1 is u/z2; hence the density of the pair (U, Z): f(U,Z)(u, z) = 1 Γ(p)Γ(p)e−u(1+ 1 z )up−1 (︂u z )︂q−1 u z2 , f(U,Z)(u, z) = 1 Γ(p)Γ(p)e−u(1+ 1 z ) up+q−1 zq+1 . To obtain the distribution of Z, it suffices to integrate with respect to u: fZ(z) = ∫︂ f(U,Z)(u, z)1R+(u) du. fZ(z) = Γ(p + q) Γ(p)Γ(q) zp−1 (1 + z)p+q . Set: B(p, q) = Γ(p) · Γ(q) Γ(p + q) . Hence, fZ(z) = 1 B(p, q) zp−1 (1 + z)p+q 1R+(z). Definition 13: Z follows a beta distribution with parameters p and q of the second kind. It is denoted by β(p, q). 12"
+    },
+    {
+      "id": "chunk_269",
+      "source": "probability_primer.pdf",
+      "page": 13,
+      "text": "Business Statistics Badr Missaoui Reminder: We have: B(p, q) = ∫︂+∞ 0 xp−1 (1 + x)p+q dx = ∫︂1 0 xp−1(1 −x)q−1 dx. B(p, q) = B(q, p). B (︃1 2, 1 2 )︃ = π. Definition 14: The random variable T = Z 1 + Z follows a beta distribution β(p, q) of the first kind with parameters p and q, p > 0, q > 0. T is a random variable taking values in [0, 1]. By making the change of variables in fZ(z), we easily find the density of T: fT (t) = 1 B(p, q)tp−1(1 −t)q−11[0,1](t). Remark: In the case q = 1, fT (t) = p tp−11[0,1](t). If p = 1, T follows a uniform distribution on the interval [0, 1]: β(1, 1) = U[0,1]. If p̸ = 1, the random variable X = 1 T follows a Pareto distribution with density fX(x) = px−p−11R+(x)."
+    },
+    {
+      "id": "chunk_270",
+      "source": "probability_primer.pdf",
+      "page": 13,
+      "text": "1, T follows a uniform distribution on the interval [0, 1]: β(1, 1) = U[0,1]. If p̸ = 1, the random variable X = 1 T follows a Pareto distribution with density fX(x) = px−p−11R+(x). 13"
+    },
+    {
+      "id": "chunk_271",
+      "source": "probability_primer.pdf",
+      "page": 14,
+      "text": "Business Statistics Badr Missaoui Shape of the density of T: 0 1 p < 1 q < 1 t fT (t) 0 1 p > 1 q > 1 t fT (t) 0 1 p < 1 q > 1 t fT (t) 0 1 p > 1 q < 1 t fT (t) Moments: We have: E(T r) = B(p + r, q) B(p, q) , E(Zr) = B(p + r, q −r) B(p, q) (q > r to ensure the existence of the integral). We deduce: E(T) = p p + q, Var(T) = pq (p + q)2(p + q + 1), E(Z) = p q −1 (q > 1), Var(Z) = p(p + q −1) (q −1)2(q −2) (q > 2). The variable Z therefore has moments of orders 1 and 2 only for q > 2. Theorem 8: Let X and Y be two independent random"
+    },
+    {
+      "id": "chunk_272",
+      "source": "probability_primer.pdf",
+      "page": 14,
+      "text": "+ q −1) (q −1)2(q −2) (q > 2). The variable Z therefore has moments of orders 1 and 2 only for q > 2. Theorem 8: Let X and Y be two independent random variables following γ(p) and γ(q), respectively, with p > 0, q > 0. Then the variable T = X X + Y 14"
+    },
+    {
+      "id": "chunk_273",
+      "source": "probability_primer.pdf",
+      "page": 15,
+      "text": "Business Statistics Badr Missaoui follows a beta distribution β(p, q) of the first kind. The result is immediate; it is sufficient to write T in the form X/Y 1 + X/Y and to use the preceding definitions. 14. Univariate Normal Distribution Definition 15: X follows a normal distribution with expectation m and variance σ2 if its density is given by: fX(x) = 1 σ √ 2πe−(x−m)2 2σ2 , x ∈R. It is denoted by X ∼N(m, σ). Standard normal distribution: The random variable U = X −m σ follows a normal distribution with zero expectation and variance 1, denoted N(0, 1), called the standard normal distribution, with density: fU(u) = 1 √ 2πe−u2 2 (u ∈R). Shape of the density: m 1 σ √ 2π x fX(x) Moments: E(X) = m, Var(X) = σ2. Theorem 9: The random variable 1 2U2 follows a γ (︁1 2, 1 )︁ distribution. Proof:"
+    },
+    {
+      "id": "chunk_274",
+      "source": "probability_primer.pdf",
+      "page": 15,
+      "text": "∈R). Shape of the density: m 1 σ √ 2π x fX(x) Moments: E(X) = m, Var(X) = σ2. Theorem 9: The random variable 1 2U2 follows a γ (︁1 2, 1 )︁ distribution. Proof: Applying, for example, the technique of the test function, we have: 1 √ 2π ∫︂ R h (︃u2 2 )︃ e−u2/2 du = √︃ 2 π ∫︂ R+ h (︃u2 2 )︃ e−u2/2 du. 15"
+    },
+    {
+      "id": "chunk_275",
+      "source": "probability_primer.pdf",
+      "page": 16,
+      "text": "Business Statistics Badr Missaoui = √︃ 2 π ∫︂ R+ h(y)e−y dy √2y = 1 √π ∫︂ R+ h(y)y−1 2 e−y dy = ∫︂ R+ 1 Γ (︁1 2 )︁y−1 2 e−yh(y) dy. Q.E.D. Hence, E (︃1 2U2 )︃r/2 = Γ (︁r+1 2 )︁ Γ (︁1 2 )︁. E(Ur) = 2r/2 Γ (︁r+1 2 )︁ Γ (︁1 2 )︁ r even, E(Ur) = 0 (by symmetry) r odd. From this we deduce the central moments of X: E(X −m)r = σr2r/2 Γ (︁r+1 2 )︁ Γ (︁1 2 )︁ (r even), E(X −m)r = 0 (r odd). Characteristic function: ϕU(t) = e−t2 2 , ϕX(t) = eitme−σ2t2 2 . Theorem 10: Let X and Y be two independent random variables following, respectively, N(m1, σ1) and N(m2, σ2). The random variable X + Y follows a normal distribution N (︃ m1 + m2, √︂ σ2 1 + σ2 2 )︃ ."
+    },
+    {
+      "id": "chunk_276",
+      "source": "probability_primer.pdf",
+      "page": 16,
+      "text": "be two independent random variables following, respectively, N(m1, σ1) and N(m2, σ2). The random variable X + Y follows a normal distribution N (︃ m1 + m2, √︂ σ2 1 + σ2 2 )︃ . It suffices to use the characteristic functions. 15. Multidimensional Normal Distribution Let X be a random vector on (Rp, Rp), denoted: X = ⎛ ⎜ ⎜ ⎜ ⎜ ⎝ X1 ... ... Xp ⎞ ⎟ ⎟ ⎟ ⎟ ⎠ . 16"
+    },
+    {
+      "id": "chunk_277",
+      "source": "probability_primer.pdf",
+      "page": 17,
+      "text": "Business Statistics Badr Missaoui Definition 16: Let u = ⎛ ⎜ ⎝ u1 ... up ⎞ ⎟ ⎠be any vector in Rp. X is normal if, for every u, u′X is a normal real random variable. Remarks: It follows that if A is a linear mapping from Rp into Rd, and if X is normal in (Rp, Rp), then AX is normal in (Rd, Rd). If ui = 1 and uj = 0, j̸ = i, then Xi is a normal real random variable. It is possible to define the multidimensional normal distribution by its density. Definition 17: Let m ∈R and let Σ be a real symmetric positive (p, p) matrix. X is a normal vector of dimension p if its density is given by: fX(x) = 1 (2π)p/2√ Det Σ e−1 2 (x−m)′Σ−1(x−m). 16. Lognormal Distribution Definition 18: Let Y be a random variable following a normal distribution"
+    },
+    {
+      "id": "chunk_278",
+      "source": "probability_primer.pdf",
+      "page": 17,
+      "text": "normal vector of dimension p if its density is given by: fX(x) = 1 (2π)p/2√ Det Σ e−1 2 (x−m)′Σ−1(x−m). 16. Lognormal Distribution Definition 18: Let Y be a random variable following a normal distribution N(m, σ). The random variable defined by X = exp Y follows a lognormal distribution. The density of X is: fX(x) = 1 σx √ 2π exp (︃ −(log x −m)2 2σ2 )︃ 1R+(x). Shape of the density: 0 em−σ2 x fX(x) Moments: E(X) = em+ σ2 2 , Var(X) = e2m+σ2 (︂ eσ2 −1 )︂ . 17"
+    },
+    {
+      "id": "chunk_279",
+      "source": "probability_primer.pdf",
+      "page": 18,
+      "text": "Business Statistics Badr Missaoui 17. Laplace Distribution Definition 19: X follows a Laplace distribution if its density is given by: fX(x) = 1 2e−|x|, x ∈R. Shape of the density: 1 2 x fX(x) Moments: E(X) = 0 (symmetry), E(Xr) = 0 (r odd), E(Xr) = r! (r even). Indeed, let r = 2m: E(X2m) = ∫︂ R x2m 1 2e−|x| dx = ∫︂ R+ x2me−x dx = Γ(2m + 1) = (2m)!. Characteristic function: ϕX(t) = 1 1 + t2 . 18. Chi-Square Distribution Consider n independent random variables (X1, . . . , Xn) all following the normal distribution N(0, 1). Definition 20: The variable Un = n ∑︂ i=1 X2 i follows a chi-square distribution with n degrees of freedom, denoted χ2(n). Let us determine its density: According to Theorems 6 and 9, 1 2Un follows a γ (︁n 2 )︁ distribution. We deduce the density of"
+    },
+    {
+      "id": "chunk_280",
+      "source": "probability_primer.pdf",
+      "page": 18,
+      "text": "a chi-square distribution with n degrees of freedom, denoted χ2(n). Let us determine its density: According to Theorems 6 and 9, 1 2Un follows a γ (︁n 2 )︁ distribution. We deduce the density of the distribution of Un: fUn(x) = 1 2n/2Γ (︁n 2 )︁e−x 2 · x n 2 −11R+(x). 18"
+    },
+    {
+      "id": "chunk_281",
+      "source": "probability_primer.pdf",
+      "page": 19,
+      "text": "Business Statistics Badr Missaoui Theorem 11: Let X be a random vector on (Rp, Rp), with distribution N(m, Σ). The random variable Y = (X −m)′Σ−1(X −m) follows a χ2(p) distribution. Proof: Without any difficulty, we may restrict ourselves to the case m = 0. Since Σ−1 is a symmetric positive matrix, there exists an orthogonal matrix A such that: Σ−1 = A′DA, where D is the diagonal matrix of the eigenvalues of Σ−1. X′Σ−1X = (AX)′D(AX). The vector AX, the image under a linear mapping of a Gaussian vector, is again Gaussian, with variance–covariance matrix D−1 and zero expectation. Setting Z = AX, we have: X′Σ−1X = p ∑︂ i=1 Z2 i Var(Zi), which, by definition, follows a χ2(p) distribution. We deduce an interpretation of the χ2 distribution. Let X have a normal distribution of dimension n. O M X1 Xn ∥OM∥2 = n ∑︂ i=1 X2 i ,"
+    },
+    {
+      "id": "chunk_282",
+      "source": "probability_primer.pdf",
+      "page": 19,
+      "text": "by definition, follows a χ2(p) distribution. We deduce an interpretation of the χ2 distribution. Let X have a normal distribution of dimension n. O M X1 Xn ∥OM∥2 = n ∑︂ i=1 X2 i , the square of the distance to the origin of the normally distributed random point M, follows a χ2 distribution with n degrees of freedom. Shape of the density: 19"
+    },
+    {
+      "id": "chunk_283",
+      "source": "probability_primer.pdf",
+      "page": 20,
+      "text": "Business Statistics Badr Missaoui 0 n −2 1 2 n = 1 n = 2 n > 2 x fUn(x) Moments: From the relation existing between the distributions χ2(n) and γ (︁n 2 )︁ , we deduce: E(Un)r = 2r Γ (︁n 2 + r )︁ Γ (︁n 2 )︁ , E(Un) = n, Var(Un) = 2n. Characteristic function: ϕUn(t) = 1 (1 −2it)n/2 . Theorem 12: Let X and Y be two independent random variables following, respectively, two χ2 distributions with n and m degrees of freedom. The random variable X + Y follows a χ2(n + m) distribution. Asymptotic behaviors: Let Un ∼χ2(n). (a) Use of Paul Lévy’s theorem Un −n √ 2n law −−→N(0, 1) (n →+∞). (b) Fisher’s approximations The most widely used is the following: √︁ 2Un − √ 2n −1 law −−→N(0, 1). We also find the following convergence, which is shown to be"
+    },
+    {
+      "id": "chunk_284",
+      "source": "probability_primer.pdf",
+      "page": 20,
+      "text": "law −−→N(0, 1) (n →+∞). (b) Fisher’s approximations The most widely used is the following: √︁ 2Un − √ 2n −1 law −−→N(0, 1). We also find the following convergence, which is shown to be slower than the preceding one: √︁ 2Un − √ 2n law −−→N(0, 1) (n →+∞). (c) Wilson–Hilferty approximation 3 √︃ Un n − (︃ 1 −2 9n )︃ √︃ 2 9n law −−→N(0, 1) (n →+∞). It can be established that the best asymptotic approximation is the last one, followed by the first Fisher approximation. 20"
+    },
+    {
+      "id": "chunk_285",
+      "source": "probability_primer.pdf",
+      "page": 21,
+      "text": "Business Statistics Badr Missaoui 19. Noncentral Chi-Square Distribution Consider n independent random variables Xi, i = 1 to n, respectively following N(mi, 1). Definition 21: The variable Un,θ = n ∑︂ i=1 X2 i follows a noncentral chi-square distribution with n degrees of freedom and noncentrality (or decentering) parameter θ = n ∑︂ i=1 m2 i . This distribution is denoted by χ2(n, θ). Theorem 13: The distribution of Un,θ depends on (m1, . . . , mn) only through θ. Proof: ∥· ∥denotes the usual norm on Rn. Let m and m′ be two vectors in Rn, with coordinates mi (i = 1 to n) and m′ i (i = 1 to n), satisfying ∥m∥= ∥m′∥. Let Y be a random variable following the normal distribution N(0, In). Consider the random variables: X = m + Y, X ∼N(m, In), X′ = m′ + Y, X′ ∼N(m′, In). To"
+    },
+    {
+      "id": "chunk_286",
+      "source": "probability_primer.pdf",
+      "page": 21,
+      "text": "∥m∥= ∥m′∥. Let Y be a random variable following the normal distribution N(0, In). Consider the random variables: X = m + Y, X ∼N(m, In), X′ = m′ + Y, X′ ∼N(m′, In). To show that Un,θ = ∥X∥2 depends on m only through ∥m∥2, it is sufficient to show that ∥X∥2 and ∥X′∥2 have the same distribution. Since ∥m∥= ∥m′∥, there exists an orthogonal (n × n) matrix A such that m′ = Am. AX = Am + AY = m′ + AY, ∥X∥2 = ∥AX∥2 = ∥m′ + AY ∥2. Now, AY ∼N(0, In), m′ + AY ∼N(m′, In). Thus X′ follows the same distribution as m′ + AY , and hence ∥X∥2 and ∥X′∥2 follow the same distribution χ2(n, ∥m∥2). Moments: E(Un,θ) = n + θ, Var(Un,θ) = 2(n + 2θ). Theorem 14: Let (X, Y ) be a pair of random variables such that: •"
+    },
+    {
+      "id": "chunk_287",
+      "source": "probability_primer.pdf",
+      "page": 21,
+      "text": "∥X∥2 and ∥X′∥2 follow the same distribution χ2(n, ∥m∥2). Moments: E(Un,θ) = n + θ, Var(Un,θ) = 2(n + 2θ). Theorem 14: Let (X, Y ) be a pair of random variables such that: • the marginal distribution of X is a Poisson distribution P (︁θ 2 )︁ ; • the conditional distribution of Y given X = x is a χ2(2x + n) distribution. 21"
+    },
+    {
+      "id": "chunk_288",
+      "source": "probability_primer.pdf",
+      "page": 22,
+      "text": "Business Statistics Badr Missaoui Then the marginal distribution of Y is a χ2(n, θ) distribution. Asymptotic behavior: Un,θ −(n + θ) √︁ 2(n + 2θ) law −−→N(0, 1). This property holds for: • θ fixed, n →+∞; • n fixed, θ →+∞. 20. Student’s t Distribution Definition 22: Let X and Y be two independent random variables following, respectively, N(0, 1) and χ2(n). The distribution of the ratio Tn = X √︃ Y n is called the Student distribution with n degrees of freedom. This distribution is denoted by Tn. Density: To find the density, it is sufficient to observe that T 2 n n = X2 Y is also the ratio of two independent variables X2/2 and Y/2 following γ (︁1 2 )︁ and γ (︁n 2 )︁ . Thus T 2 n/n follows a beta distribution β (︁1 2, n 2 )︁ of the second kind. The density"
+    },
+    {
+      "id": "chunk_289",
+      "source": "probability_primer.pdf",
+      "page": 22,
+      "text": "variables X2/2 and Y/2 following γ (︁1 2 )︁ and γ (︁n 2 )︁ . Thus T 2 n/n follows a beta distribution β (︁1 2, n 2 )︁ of the second kind. The density of Tn is: fTn(x) = 1 √n B (︁1 2, n 2 )︁ (︃ 1 + t2 n )︃−n+1 2 . Shape of the density: x fTn(x) 22"
+    },
+    {
+      "id": "chunk_290",
+      "source": "probability_primer.pdf",
+      "page": 23,
+      "text": "Business Statistics Badr Missaoui Moments: E(Tn) = 0 (symmetry), Var(Tn) = n n −2 (n > 2). The moments are obtained from the moments of the beta distribution of the second kind; hence the conditions of existence on the number of degrees of freedom n. Asymptotic behavior: Theorem 15: Tn converges in distribution to N(0, 1) as n tends to infinity. Tn law −−→N(0, 1) (n →+∞). The proof is obtained by observing that the random variable Y/n converges in probability to the constant random variable 1. Indeed: E (︃Y n )︃ = 1 ∀n, Var (︃Y n )︃ = 2 n −→0 (n →+∞). It is then sufficient to apply Property 9 of Part II. Particular case: Cauchy distribution For n = 1, T1 = X/ √ Y , where X and Y independently follow, respectively, N(0, 1) and χ2(1). The distribution followed by T1 is called the Cauchy"
+    },
+    {
+      "id": "chunk_291",
+      "source": "probability_primer.pdf",
+      "page": 23,
+      "text": "II. Particular case: Cauchy distribution For n = 1, T1 = X/ √ Y , where X and Y independently follow, respectively, N(0, 1) and χ2(1). The distribution followed by T1 is called the Cauchy distribution (it is also the distribution of the ratio of two independent standard normal random variables). Its density is: fT1(x) = 1 π 1 1 + x2 . Its characteristic function is: ϕT1(t) = e−|t|. T 2 1 follows a beta distribution β (︁1 2, 1 2 )︁ of the second kind, and the conditions of existence of moments of the beta distribution of the second kind mean that T1 does not possess any moment and thus, in particular, neither expectation nor variance. 23"
+    }
+  ]
+}

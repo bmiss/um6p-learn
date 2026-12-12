@@ -1,0 +1,20 @@
+streamlit
+openai
+python-dotenv
+pymupdf
+# CPU-only torch on Linux/Python 3.12 (Streamlit Community Cloud, Docker):
+# ~210 MB instead of several GB for the default CUDA build. Elsewhere,
+# sentence-transformers pulls the default torch from PyPI.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; platform_system == "Linux" and platform_machine == "x86_64" and python_version == "3.12"
+sentence-transformers
+numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+plotly
+pytest
+# MIT Open Learning pedagogical engine (audited commit 1baa18c, MIT licence)
+open-learning-ai-tutor==0.2.18
+langchain-openai
+requests>=2.31

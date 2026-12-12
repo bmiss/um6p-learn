@@ -1,0 +1,10 @@
+.env
+.venv
+.git
+vendor
+data
+tests
+evaluation/results
+__pycache__
+*.docx
+*:Zone.Identifier
