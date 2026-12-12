@@ -6,7 +6,7 @@ from app.shared import (display_sources, friendly_error, get_retriever,
                         mit_learn_panel)
 from core.config import llm_setup_hint
 
-st.title("UM6P Learn 2030")
+st.title("UM6P Learn")
 st.subheader("Business Statistics AI Tutor")
 st.caption("AI-powered personalized learning environment")
 

@@ -1,7 +1,7 @@
-# UM6P Learn 2030 — Business Statistics AI Tutor
+# UM6P Learn — Business Statistics AI Tutor
 
 A course-grounded AI tutor for the MSc Business Analytics *Business
-Statistics* course, built from `UM6P_Learn_2030_Implementation_Guide.docx`.
+Statistics* course, built from the UM6P Learn implementation guide.
 
 > **Prototype.** For local, single-user demonstration only. No
 > authentication. The tutor sends selected course passages and questions to

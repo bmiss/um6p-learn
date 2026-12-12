@@ -1,4 +1,4 @@
-"""UM6P Learn 2030 — Business Statistics AI Tutor (entry point).
+"""UM6P Learn — Business Statistics AI Tutor (entry point).
 
 Run:  python -m streamlit run app/main.py --server.address 127.0.0.1
 Local single-user demonstrator: no authentication, not for multi-user use.
